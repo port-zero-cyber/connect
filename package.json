@@ -1,0 +1,30 @@
+{
+  "name": "4o11o",
+  "version": "1.0.0-dev.0",
+  "private": true,
+  "description": "Free, open-source, security-first digital contact card and QR code generator.",
+  "author": "Richard Kelly",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/port-zero-cyber/connect.git"
+  },
+  "bugs": {
+    "url": "https://github.com/port-zero-cyber/connect/issues"
+  },
+  "engines": {
+    "node": ">=24.15.0 <25",
+    "npm": ">=12.2.0 <13"
+  },
+  "packageManager": "npm@12.2.0",
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "eslint": "10.17.0"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings=0",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:browser": "playwright test"
+  }
+}

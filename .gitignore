@@ -1,0 +1,30 @@
+# Development dependencies
+node_modules/
+
+# Generated distributions
+/dist/
+
+# Test artifacts
+coverage/
+playwright-report/
+playwright/.cache/
+test-results/
+
+# Private local working data
+/local-data/
+/local-exports/
+.env
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor-specific settings
+.vscode/
+.idea/
+
+# Temporary files and logs
+*.tmp
+*.log
