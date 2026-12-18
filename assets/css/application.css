@@ -1,0 +1,357 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.25rem max(1rem, calc((100% - 1200px) / 2));
+    background: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.wordmark {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--accent-color);
+}
+
+.brand-tagline,
+.app-header p {
+    margin: 0;
+    color: var(--muted-text-color);
+}
+
+main {
+    max-width: 1232px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+h1 {
+    font-size: clamp(1.65rem, 4vw, 2.35rem);
+    line-height: 1.25;
+}
+
+h2 {
+    font-size: 1.3rem;
+}
+
+h3 {
+    font-size: 1.1rem;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+}
+
+.app-introduction {
+    margin-bottom: 1.5rem;
+}
+
+.builder-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.editor-panel,
+.preview-panel,
+.privacy-notice {
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+details {
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--control-border-color);
+    border-radius: var(--border-radius);
+}
+
+summary {
+    padding: 0.85rem 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+details > p {
+    margin: 0;
+    padding: 0 1rem 1rem;
+    color: var(--muted-text-color);
+}
+
+.contact-preview {
+    min-width: 0;
+    min-height: 15rem;
+    padding: 1.5rem;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.export-panel {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.75rem;
+}
+
+button {
+    min-height: 44px;
+    padding: 0.75rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--border-radius);
+    background: var(--accent-color);
+    color: var(--accent-text-color);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:not(:disabled):hover {
+    background: var(--accent-hover-color);
+}
+
+button:disabled {
+    background: var(--bg-color);
+    color: var(--muted-text-color);
+    border-color: var(--control-border-color);
+    cursor: not-allowed;
+}
+
+.development-notice,
+.disclosure-notice {
+    padding: 0.75rem 1rem;
+    border-inline-start: 3px solid var(--warning-color);
+    background: var(--surface-color);
+    color: var(--warning-color);
+    font-size: 0.9rem;
+}
+
+.privacy-notice {
+    margin-top: 1.5rem;
+}
+
+.app-footer {
+    padding: 1rem;
+    text-align: center;
+    color: var(--muted-text-color);
+    border-top: 1px solid var(--border-color);
+}
+
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.75rem;
+    background: var(--surface-color);
+    color: var(--text-color);
+    transform: translateY(-200%);
+    z-index: 10;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+    .builder-layout {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    }
+}
+
+.editor-fields {
+    display: grid;
+    gap: 1rem;
+    padding: 0 1rem 1rem;
+}
+
+.editor-field,
+.link-row {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.link-row {
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--control-border-color);
+    border-radius: var(--border-radius);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.editor-panel label {
+    font-weight: 600;
+}
+
+.editor-panel input,
+.editor-panel textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.65rem;
+    border: 1px solid var(--control-border-color);
+    border-radius: 8px;
+    background: var(--surface-color);
+    color: var(--text-color);
+    font: inherit;
+}
+
+.editor-panel textarea {
+    resize: vertical;
+}
+
+.editor-panel [aria-invalid="true"] {
+    border-color: var(--error-color);
+}
+
+.field-error {
+    color: var(--error-color);
+    font-size: 0.875rem;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+#editor-status {
+    padding: 0.75rem;
+    background: var(--bg-color);
+    border-radius: 8px;
+}
+
+.preview-notice {
+    color: var(--muted-text-color);
+    font-size: 0.875rem;
+}
+
+.preview-card-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.preview-name {
+    color: var(--accent-color);
+    font-size: 1.6rem;
+    overflow-wrap: anywhere;
+}
+
+.preview-details {
+    margin: 1rem 0 0;
+    text-align: start;
+}
+
+.preview-details dt {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted-text-color);
+}
+
+.preview-details dd {
+    margin: 0;
+    color: var(--text-color);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.sharing-preview-panel {
+    margin-top: 1.5rem;
+}
+
+.disclosure-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.editor-panel input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    min-height: 0;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: var(--accent-color);
+}
+
+#sharing-status {
+    color: var(--muted-text-color);
+    font-size: 0.875rem;
+}
+
+.preview-images {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.preview-images img {
+    display: block;
+    max-width: min(128px, 100%);
+    max-height: 128px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.editor-panel select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.65rem;
+    border: 1px solid var(--control-border-color);
+    border-radius: 8px;
+    background: var(--surface-color);
+    color: var(--text-color);
+    font: inherit;
+}
+
+#theme-status {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted-text-color);
+}
+
+
+button:not(:disabled):hover {
+    text-decoration: underline;
+}

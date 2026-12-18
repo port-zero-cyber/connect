@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+          content="4o11o - Free, open-source, security-first digital contact card and QR code generator.">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>4o11o | Create Your Contact Card</title>
+    <link rel="stylesheet" href="../assets/css/themes.css">
+    <link rel="stylesheet" href="../assets/css/application.css">
+    <script src="../assets/js/contact-model.js" defer></script>
+    <script src="../assets/js/contact-editor.js" defer></script>
+    <script src="../assets/js/contact-preview.js" defer></script>
+    <script src="../assets/js/contact-disclosure.js" defer></script>
+    <script src="../assets/js/contact-images.js" defer></script>
+    <script src="../assets/js/theme-controller.js" defer></script>
+    <script src="../assets/js/application-reset.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="app-header">
+        <div class="brand">
+            <span class="wordmark">4o11o</span>
+            <p class="brand-tagline">Get my 411.</p>
+        </div>
+        <p>Create. Scan. Share.</p>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section class="app-introduction" aria-labelledby="page-title">
+            <h1 id="page-title">Create your digital contact card</h1>
+            <p>Your identity. Your information. Your control.</p>
+            <p class="development-notice">
+                Development preview. Contact editing and private preview are available. Export features
+                are not yet available.
+            </p>
+        </section>
+
+        <div class="builder-layout">
+            <section class="editor-panel" aria-labelledby="editor-title">
+                <h2 id="editor-title">Contact information</h2>
+                <p>All fields are optional while editing. A display name is required before sharing.</p>
+                <button type="button" id="reset-builder">Reset builder</button>
+                <p id="reset-status" aria-live="polite"></p>
+                <p id="editor-status" role="status">Initializing local contact editor.</p>
+
+                <details id="personal-identity" open>
+                    <summary>Personal identity</summary>
+                    <div class="editor-fields">
+<div class="editor-field">
+<label for="displayName">Display name</label>
+<input id="displayName" data-contact-field="displayName" type="text" maxlength="120" autocomplete="off" aria-describedby="displayName-error">
+<span class="field-error" id="displayName-error"></span>
+</div>
+<div class="editor-field">
+<label for="givenName">Given name</label>
+<input id="givenName" data-contact-field="givenName" type="text" maxlength="80" autocomplete="off" aria-describedby="givenName-error">
+<span class="field-error" id="givenName-error"></span>
+</div>
+<div class="editor-field">
+<label for="familyName">Family name</label>
+<input id="familyName" data-contact-field="familyName" type="text" maxlength="80" autocomplete="off" aria-describedby="familyName-error">
+<span class="field-error" id="familyName-error"></span>
+</div>
+<div class="editor-field">
+<label for="biography">Biography</label>
+<textarea id="biography" data-contact-field="biography" maxlength="1000" autocomplete="off" aria-describedby="biography-error" rows="3"></textarea>
+<span class="field-error" id="biography-error"></span>
+</div>
+</div>
+                </details>
+
+                <details id="professional-details">
+                    <summary>Professional details</summary>
+                    <div class="editor-fields">
+<div class="editor-field">
+<label for="organization">Organization</label>
+<input id="organization" data-contact-field="organization" type="text" maxlength="160" autocomplete="off" aria-describedby="organization-error">
+<span class="field-error" id="organization-error"></span>
+</div>
+<div class="editor-field">
+<label for="jobTitle">Job title</label>
+<input id="jobTitle" data-contact-field="jobTitle" type="text" maxlength="120" autocomplete="off" aria-describedby="jobTitle-error">
+<span class="field-error" id="jobTitle-error"></span>
+</div>
+<div class="editor-field">
+<label for="department">Department</label>
+<input id="department" data-contact-field="department" type="text" maxlength="120" autocomplete="off" aria-describedby="department-error">
+<span class="field-error" id="department-error"></span>
+</div>
+<div class="editor-field">
+<label for="conference">Conference</label>
+<input id="conference" data-contact-field="conference" type="text" maxlength="160" autocomplete="off" aria-describedby="conference-error">
+<span class="field-error" id="conference-error"></span>
+</div>
+</div>
+                </details>
+
+                <details id="contact-details">
+                    <summary>Contact details</summary>
+                    <div class="editor-fields">
+<div class="editor-field">
+<label for="email">Email address</label>
+<input id="email" data-contact-field="email" type="email" maxlength="254" autocomplete="off" aria-describedby="email-error">
+<span class="field-error" id="email-error"></span>
+</div>
+<div class="editor-field">
+<label for="telephone">Telephone</label>
+<input id="telephone" data-contact-field="telephone" type="tel" maxlength="50" autocomplete="off" aria-describedby="telephone-error">
+<span class="field-error" id="telephone-error"></span>
+</div>
+<div class="editor-field">
+<label for="streetAddress">Street address</label>
+<textarea id="streetAddress" data-contact-field="streetAddress" maxlength="240" autocomplete="off" aria-describedby="streetAddress-error" rows="3"></textarea>
+<span class="field-error" id="streetAddress-error"></span>
+</div>
+<div class="editor-field">
+<label for="city">City</label>
+<input id="city" data-contact-field="city" type="text" maxlength="100" autocomplete="off" aria-describedby="city-error">
+<span class="field-error" id="city-error"></span>
+</div>
+<div class="editor-field">
+<label for="region">State or region</label>
+<input id="region" data-contact-field="region" type="text" maxlength="100" autocomplete="off" aria-describedby="region-error">
+<span class="field-error" id="region-error"></span>
+</div>
+<div class="editor-field">
+<label for="postalCode">Postal code</label>
+<input id="postalCode" data-contact-field="postalCode" type="text" maxlength="30" autocomplete="off" aria-describedby="postalCode-error">
+<span class="field-error" id="postalCode-error"></span>
+</div>
+<div class="editor-field">
+<label for="country">Country</label>
+<input id="country" data-contact-field="country" type="text" maxlength="100" autocomplete="off" aria-describedby="country-error">
+<span class="field-error" id="country-error"></span>
+</div>
+</div>
+                </details>
+
+                <details id="professional-links">
+                    <summary>Social and website links</summary>
+                    <div class="editor-fields">
+<p>Enter up to ten professional, social or website links.</p>
+<fieldset class="link-row" data-link-row="1">
+    <legend>Link 1</legend>
+    <label for="link-label-1">Link 1 label</label>
+    <input id="link-label-1" type="text" maxlength="80" autocomplete="off" aria-describedby="link-error-1">
+    <label for="link-url-1">Link 1 URL</label>
+    <input id="link-url-1" type="url" maxlength="2048" autocomplete="off" aria-describedby="link-error-1">
+    <span class="field-error" id="link-error-1"></span>
+    <label class="disclosure-option">
+        <input type="checkbox" data-share-link="1" autocomplete="off" disabled> Share link 1
+    </label>
+    <button type="button" data-remove-link>Remove link 1</button>
+</fieldset>
+<fieldset class="link-row" data-link-row="2" hidden>
+    <legend>Link 2</legend>
+    <label for="link-label-2">Link 2 label</label>
+    <input id="link-label-2" type="text" maxlength="80" autocomplete="off" aria-describedby="link-error-2">
+    <label for="link-url-2">Link 2 URL</label>
+    <input id="link-url-2" type="url" maxlength="2048" autocomplete="off" aria-describedby="link-error-2">
+    <span class="field-error" id="link-error-2"></span>
+    <label class="disclosure-option">
+        <input type="checkbox" data-share-link="2" autocomplete="off" disabled> Share link 2
+    </label>
+    <button type="button" data-remove-link>Remove link 2</button>
+</fieldset>
+<fieldset class="link-row" data-link-row="3" hidden>
+    <legend>Link 3</legend>
+    <label for="link-label-3">Link 3 label</label>
+    <input id="link-label-3" type="text" maxlength="80" autocomplete="off" aria-describedby="link-error-3">
+    <label for="link-url-3">Link 3 URL</label>
+    <input id="link-url-3" type="url" maxlength="2048" autocomplete="off" aria-describedby="link-error-3">
+    <span class="field-error" id="link-error-3"></span>
+    <label class="disclosure-option">
+        <input type="checkbox" data-share-link="3" autocomplete="off" disabled> Share link 3
+    </label>
+    <button type="button" data-remove-link>Remove link 3</button>
+</fieldset>
+<fieldset class="link-row" data-link-row="4" hidden>
+    <legend>Link 4</legend>
+    <label for="link-label-4">Link 4 label</label>
+    <input id="link-label-4" type="text" maxlength="80" autocomplete="off" aria-describedby="link-error-4">
+    <label for="link-url-4">Link 4 URL</label>
+    <input id="link-url-4" type="url" maxlength="2048" autocomplete="off" aria-describedby="link-error-4">
+    <span class="field-error" id="link-error-4"></span>
+    <label class="disclosure-option">
+        <input type="checkbox" data-share-link="4" autocomplete="off" disabled> Share link 4
+    </label>
+    <button type="button" data-remove-link>Remove link 4</button>
+</fieldset>
+<fieldset class="link-row" data-link-row="5" hidden>
+    <legend>Link 5</legend>
+    <label for="link-label-5">Link 5 label</label>
+    <input id="link-label-5" type="text" maxlength="80" autocomplete="off" aria-describedby="link-error-5">
+    <label for="link-url-5">Link 5 URL</label>
+    <input id="link-url-5" type="url" maxlength="2048" autocomplete="off" aria-describedby="link-error-5">
+    <span class="field-error" id="link-error-5"></span>
+    <label class="disclosure-option">
+        <input type="checkbox" data-share-link="5" autocomplete="off" disabled> Share link 5
+    </label>
+    <button type="button" data-remove-link>Remove link 5</button>
+</fieldset>
+<fieldset class="link-row" data-link-row="6" hidden>
+    <legend>Link 6</legend>
+    <label for="link-label-6">Link 6 label</label>
+    <input id="link-label-6" type="text" maxlength="80" autocomplete="off" aria-describedby="link-error-6">
+    <label for="link-url-6">Link 6 URL</label>
+    <input id="link-url-6" type="url" maxlength="2048" autocomplete="off" aria-describedby="link-error-6">
+    <span class="field-error" id="link-error-6"></span>
+    <label class="disclosure-option">
+        <input type="checkbox" data-share-link="6" autocomplete="off" disabled> Share link 6
+    </label>
+    <button type="button" data-remove-link>Remove link 6</button>
+</fieldset>
+<fieldset class="link-row" data-link-row="7" hidden>
+    <legend>Link 7</legend>
+    <label for="link-label-7">Link 7 label</label>
+    <input id="link-label-7" type="text" maxlength="80" autocomplete="off" aria-describedby="link-error-7">
+    <label for="link-url-7">Link 7 URL</label>
+    <input id="link-url-7" type="url" maxlength="2048" autocomplete="off" aria-describedby="link-error-7">
+    <span class="field-error" id="link-error-7"></span>
+    <label class="disclosure-option">
+        <input type="checkbox" data-share-link="7" autocomplete="off" disabled> Share link 7
+    </label>
+    <button type="button" data-remove-link>Remove link 7</button>
+</fieldset>
+<fieldset class="link-row" data-link-row="8" hidden>
+    <legend>Link 8</legend>
+    <label for="link-label-8">Link 8 label</label>
+    <input id="link-label-8" type="text" maxlength="80" autocomplete="off" aria-describedby="link-error-8">
+    <label for="link-url-8">Link 8 URL</label>
+    <input id="link-url-8" type="url" maxlength="2048" autocomplete="off" aria-describedby="link-error-8">
+    <span class="field-error" id="link-error-8"></span>
+    <label class="disclosure-option">
+        <input type="checkbox" data-share-link="8" autocomplete="off" disabled> Share link 8
+    </label>
+    <button type="button" data-remove-link>Remove link 8</button>
+</fieldset>
+<fieldset class="link-row" data-link-row="9" hidden>
+    <legend>Link 9</legend>
+    <label for="link-label-9">Link 9 label</label>
+    <input id="link-label-9" type="text" maxlength="80" autocomplete="off" aria-describedby="link-error-9">
+    <label for="link-url-9">Link 9 URL</label>
+    <input id="link-url-9" type="url" maxlength="2048" autocomplete="off" aria-describedby="link-error-9">
+    <span class="field-error" id="link-error-9"></span>
+    <label class="disclosure-option">
+        <input type="checkbox" data-share-link="9" autocomplete="off" disabled> Share link 9
+    </label>
+    <button type="button" data-remove-link>Remove link 9</button>
+</fieldset>
+<fieldset class="link-row" data-link-row="10" hidden>
+    <legend>Link 10</legend>
+    <label for="link-label-10">Link 10 label</label>
+    <input id="link-label-10" type="text" maxlength="80" autocomplete="off" aria-describedby="link-error-10">
+    <label for="link-url-10">Link 10 URL</label>
+    <input id="link-url-10" type="url" maxlength="2048" autocomplete="off" aria-describedby="link-error-10">
+    <span class="field-error" id="link-error-10"></span>
+    <label class="disclosure-option">
+        <input type="checkbox" data-share-link="10" autocomplete="off" disabled> Share link 10
+    </label>
+    <button type="button" data-remove-link>Remove link 10</button>
+</fieldset>
+<button type="button" id="add-link">Add link</button>
+</div>
+                </details>
+
+                <details id="photos-branding">
+                    <summary>Photos and branding</summary>
+                    <div class="editor-fields">
+    <p>Optional PNG or JPEG images. Maximum 5 MiB each.
+       Images are processed locally and original metadata is discarded.</p>
+
+    <div class="editor-field">
+        <label for="profile-photo">Profile photograph</label>
+        <input id="profile-photo" type="file" accept="image/png,image/jpeg"
+               autocomplete="off" aria-describedby="profile-photo-status">
+        <p id="profile-photo-status" aria-live="polite"></p>
+        <label class="disclosure-option">
+            <input id="share-profile-photo" type="checkbox" autocomplete="off" disabled>
+            Share profile photograph
+        </label>
+        <button id="remove-profile-photo" type="button" disabled>
+            Remove profile photograph
+        </button>
+    </div>
+
+    <div class="editor-field">
+        <label for="organization-logo">Organization logo</label>
+        <input id="organization-logo" type="file" accept="image/png,image/jpeg"
+               autocomplete="off" aria-describedby="organization-logo-status">
+        <p id="organization-logo-status" aria-live="polite"></p>
+        <label class="disclosure-option">
+            <input id="share-organization-logo" type="checkbox" autocomplete="off" disabled>
+            Share organization logo
+        </label>
+        <button id="remove-organization-logo" type="button" disabled>
+            Remove organization logo
+        </button>
+    </div>
+</div>
+                </details>
+
+                <details id="appearance-themes">
+                    <summary>Appearance and themes</summary>
+                    <div class="editor-fields">
+    <p>Customize the builder and contact card independently.</p>
+
+    <div class="editor-field">
+        <label for="builder-theme">Application theme</label>
+        <select id="builder-theme" autocomplete="off">
+            <option value="default">4o11o Default</option>
+            <option value="professional-light">Professional Light</option>
+            <option value="professional-dark">Professional Dark</option>
+            <option value="monochrome">Minimal Monochrome</option>
+        </select>
+    </div>
+
+    <div class="editor-field">
+        <label for="card-theme">Contact card theme</label>
+        <select id="card-theme" autocomplete="off">
+            <option value="default">4o11o Default</option>
+            <option value="professional-light">Professional Light</option>
+            <option value="professional-dark">Professional Dark</option>
+            <option value="monochrome">Minimal Monochrome</option>
+        </select>
+    </div>
+
+    <div class="editor-field">
+        <label for="builder-accent">Application accent color</label>
+        <input id="builder-accent" type="text" autocomplete="off"
+               placeholder="#4F46E5" aria-describedby="builder-accent-error">
+        <span id="builder-accent-error" class="field-error" aria-live="polite"></span>
+    </div>
+
+    <div class="editor-field">
+        <label for="card-accent">Contact card accent color</label>
+        <input id="card-accent" type="text" autocomplete="off"
+               placeholder="#4F46E5" aria-describedby="card-accent-error">
+        <span id="card-accent-error" class="field-error" aria-live="polite"></span>
+    </div>
+
+    <p class="preview-notice">
+        Enter a six-digit hexadecimal color. Leave blank to use
+        the selected preset. Custom accents reset when their theme changes.
+    </p>
+
+    <p id="theme-status" aria-live="polite">
+        Default themes applied.
+    </p>
+</div>
+                </details>
+
+                <details id="sharing-preferences">
+                    <summary>Sharing preferences</summary>
+                    <div class="editor-fields disclosure-fields">
+<p>Nothing is selected automatically. Choose only the information you intend to share.</p>
+<p>Select individual website links in the Social and website links section.</p>
+<label class="disclosure-option"><input type="checkbox" data-share-field="displayName" autocomplete="off"> Share display name</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="givenName" autocomplete="off"> Share given name</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="familyName" autocomplete="off"> Share family name</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="organization" autocomplete="off"> Share organization</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="jobTitle" autocomplete="off"> Share job title</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="department" autocomplete="off"> Share department</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="email" autocomplete="off"> Share email address</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="telephone" autocomplete="off"> Share telephone</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="streetAddress" autocomplete="off"> Share street address</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="city" autocomplete="off"> Share city</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="region" autocomplete="off"> Share state or region</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="postalCode" autocomplete="off"> Share postal code</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="country" autocomplete="off"> Share country</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="biography" autocomplete="off"> Share biography</label>
+<label class="disclosure-option"><input type="checkbox" data-share-field="conference" autocomplete="off"> Share conference</label>
+</div>
+                </details>
+            </section>
+
+            <section class="preview-panel" aria-labelledby="preview-title">
+                <h2 id="preview-title">Live preview</h2>
+
+                <p class="preview-notice">
+                    Private editing preview. Includes all validated draft information.
+                </p>
+
+                <div id="contact-preview" class="contact-preview" data-theme="default">
+                    <p>Your contact card will appear here.</p>
+                </div>
+
+                <section class="sharing-preview-panel" aria-labelledby="sharing-preview-title">
+                    <h3 id="sharing-preview-title">Selected information for sharing</h3>
+                    <p id="sharing-status" aria-live="polite"></p>
+                    <div id="sharing-preview" class="contact-preview" data-theme="default"></div>
+                    <p class="preview-notice">
+                        Shared information is not encrypted by default.
+                        Contact identities are self-reported and unverified.
+                    </p>
+                </section>
+
+                <section class="export-panel" aria-labelledby="export-title">
+                    <h3 id="export-title">Create and share</h3>
+                    <button type="button" disabled>Generate QR code</button>
+                    <button type="button" disabled>Download contact card</button>
+                </section>
+
+                <p class="disclosure-notice">
+                    Shared QR codes and exported contact files may contain
+                    readable personal information.
+                </p>
+            </section>
+        </div>
+
+        <aside class="privacy-notice" aria-labelledby="privacy-title">
+            <h2 id="privacy-title">Privacy by design</h2>
+            <p>
+                4o11o is designed for local contact information processing,
+                without an application backend or account requirement.
+            </p>
+        </aside>
+    </main>
+
+    <footer class="app-footer">
+        <p>4o11o | Free | Open Source | MIT License</p>
+    </footer>
+</body>
+</html>
