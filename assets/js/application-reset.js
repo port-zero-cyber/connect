@@ -20,6 +20,7 @@
         window.FollowContactImages.reset();
         window.FollowContactEditor.reset();
         window.FollowThemeController.reset();
+        window.FollowArtifactView.reset();
 
         for (const section of panel.querySelectorAll("details")) {
             section.open = section.id === "personal-identity";

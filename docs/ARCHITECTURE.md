@@ -77,6 +77,24 @@ Produces user-controlled downloadable artifacts:
 - JSON contact profiles.
 - Printable professional contact cards.
 
+### Artifact Authorization and Lifecycle
+
+The artifact controller binds explicit disclosure review
+to the current artifact mode and exact selected payload.
+
+The controller owns temporary artifact resources,
+authorization invalidation and stale-result rejection.
+
+The interface requires deliberate generation and download
+actions. Relevant source changes, reset and page lifecycle
+events invalidate previous artifact authorization.
+
+The QR encoder, artifact generator and authorization
+controller remain separate logical components.
+
+See ARTIFACT_GENERATION_PROFILE.md and
+PHASE_4_VERIFICATION.md for implementation evidence.
+
 ### Conference Presentation
 
 Displays generated QR codes in a high-contrast,

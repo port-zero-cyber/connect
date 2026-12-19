@@ -20,7 +20,8 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
-    "eslint": "10.17.0"
+    "eslint": "10.17.0",
+    "jsqr": "1.4.0"
   },
   "scripts": {
     "lint": "eslint . --max-warnings=0",

@@ -75,7 +75,7 @@
 
         selectedContact = model.normalizeContact(projection, true);
 
-        status.textContent = "Review the selected information below. Export features are not yet available.";
+        status.textContent = "Review the selected information below, then choose an artifact.";
     }
 
     for (const control of [...fields, ...links]) {

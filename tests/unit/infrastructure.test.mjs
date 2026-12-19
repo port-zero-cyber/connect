@@ -16,13 +16,15 @@ const lock = JSON.parse(readProjectFile("package-lock.json"));
 const approvedDependencies = {
     "eslint": "10.17.0",
     "@eslint/js": "10.0.1",
-    "@playwright/test": "1.66.1"
+    "@playwright/test": "1.66.1",
+    "jsqr": "1.4.0"
 };
 
 const approvedIntegrity = {
     "eslint": "sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==",
     "@eslint/js": "sha512-zeR9k5pd4gxjZ0abRoIaxdc7I3nDktoXZk2qOv9gCNWx3mVwEn32VRhyLaRsDiJjTs0xq/T8mfPtyuXu7GWBcA==",
-    "@playwright/test": "sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA=="
+    "@playwright/test": "sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==",
+    "jsqr": "sha512-dxLob7q65Xg2DvstYkRpkYtmKm2sPJ9oFhrhmudT1dZvNFFTlroai3AWSpLey/w5vMcLBXRgOJsbXpdN9HzU/A=="
 };
 
 test("Approved development dependency boundary", () => {

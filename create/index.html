@@ -17,6 +17,12 @@
     <script src="../assets/js/contact-disclosure.js" defer></script>
     <script src="../assets/js/contact-images.js" defer></script>
     <script src="../assets/js/theme-controller.js" defer></script>
+    <script src="../assets/vendor/qrcodegen-v1.8.0-es6.js" defer></script>
+    <script src="../assets/js/vcard-serializer.js" defer></script>
+    <script src="../assets/js/qr-encoder.js" defer></script>
+    <script src="../assets/js/artifact-generator.js" defer></script>
+    <script src="../assets/js/artifact-controller.js" defer></script>
+    <script src="../assets/js/artifact-view.js" defer></script>
     <script src="../assets/js/application-reset.js" defer></script>
 </head>
 <body>
@@ -35,8 +41,8 @@
             <h1 id="page-title">Create your digital contact card</h1>
             <p>Your identity. Your information. Your control.</p>
             <p class="development-notice">
-                Development preview. Contact editing and private preview are available. Export features
-                are not yet available.
+                Development preview. Contact editing, QR generation and VCF downloads are available.
+                Standalone contact cards and profile portability are not yet available.
             </p>
         </section>
 
@@ -402,8 +408,75 @@
 
                 <section class="export-panel" aria-labelledby="export-title">
                     <h3 id="export-title">Create and share</h3>
-                    <button type="button" disabled>Generate QR code</button>
+                    <label for="artifact-mode">Artifact type</label>
+                    <select id="artifact-mode" autocomplete="off">
+                        <option value="contact">Contact QR code</option>
+                        <option value="website">Website QR code</option>
+                        <option value="vcf">Contact file (VCF)</option>
+                    </select>
+
+                    <div id="artifact-website-row" hidden>
+                        <label for="artifact-website">Website to encode</label>
+                        <select id="artifact-website" autocomplete="off" disabled>
+                            <option value="">Select a shared website</option>
+                        </select>
+                    </div>
+
+                    <button id="artifact-review-button" type="button" disabled>
+                        Review selected information
+                    </button>
+
+                    <section id="artifact-review" hidden aria-labelledby="artifact-review-title">
+                        <h3 id="artifact-review-title">Review information for this artifact</h3>
+
+                        <h4>Included information</h4>
+                        <dl id="artifact-included"></dl>
+
+                        <h4>Selected information not included</h4>
+                        <ul id="artifact-excluded"></ul>
+
+                        <p class="preview-notice">
+                            Visual themes are not included in QR or VCF artifacts.
+                            These artifacts contain readable, unencrypted information.
+                            Contact identities are self-reported and unverified.
+                        </p>
+
+                        <p id="artifact-capacity"></p>
+
+                        <label class="disclosure-option">
+                            <input id="artifact-acknowledge" type="checkbox"
+                                   autocomplete="off" disabled>
+                            I have reviewed the included and excluded information.
+                        </label>
+                    </section>
+
+                    <button id="artifact-generate" type="button" disabled>
+                        Generate QR code
+                    </button>
+
+                    <p id="artifact-status" aria-live="polite">
+                        Select contact information before creating an artifact.
+                    </p>
+
+                    <div id="artifact-output" hidden>
+                        <img id="artifact-qr-preview"
+                             alt="Generated QR code for the reviewed information" hidden>
+
+                        <button id="download-png" type="button" disabled hidden>
+                            Download PNG
+                        </button>
+                        <button id="download-svg" type="button" disabled hidden>
+                            Download SVG
+                        </button>
+                        <button id="download-vcf" type="button" disabled hidden>
+                            Download VCF
+                        </button>
+                    </div>
+
                     <button type="button" disabled>Download contact card</button>
+                    <p class="preview-notice">
+                        Standalone HTML contact card export is planned for Phase 5.
+                    </p>
                 </section>
 
                 <p class="disclosure-notice">

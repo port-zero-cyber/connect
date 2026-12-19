@@ -20,14 +20,19 @@ while the name encourages professional connections.
 
 4o11o v1.0.0 is currently under development.
 
-The application builder is not yet available.
+The development builder supports contact editing,
+customization, contact and website QR generation,
+and PNG, SVG and VCF downloads.
+
+Phase 4 local engineering verification has passed.
+The public builder has not been released.
 
 This repository originally contained a static,
 editable personal contact page. That page and its
 existing published URL will remain supported
 throughout development.
 
-## Planned Features
+## Implemented and Planned Features
 
 - Guided digital contact card creation.
 - Personal and professional contact information.
@@ -127,6 +132,8 @@ payment or subscription.
 | [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) | Engineering phases |
 | [Brand Guidelines](docs/BRAND_GUIDELINES.md) | Branding and theme specifications |
 | [Changelog](CHANGELOG.md) | Development and release history |
+| [Phase 4 Verification](docs/PHASE_4_VERIFICATION.md) | QR and contact artifact engineering evidence |
+| [Third-Party Dependencies](docs/THIRD_PARTY_DEPENDENCIES.md) | Dependency integrity and licensing |
 | [License](LICENSE) | Open-source licensing |
 
 ## Contributing

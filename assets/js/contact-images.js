@@ -313,6 +313,8 @@
             document.getElementById("sharing-preview"),
             getImages(true)
         );
+
+        panel.dispatchEvent(new Event("follow:artifact-source-change"));
     }
 
     function clearSlot(slot) {

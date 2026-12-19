@@ -355,3 +355,60 @@ button:disabled {
 button:not(:disabled):hover {
     text-decoration: underline;
 }
+
+.export-panel select {
+    width: 100%;
+    min-height: 44px;
+    min-width: 0;
+    padding: 0.65rem;
+    border: 1px solid var(--control-border-color);
+    border-radius: 8px;
+    background: var(--surface-color);
+    color: var(--text-color);
+    font: inherit;
+}
+
+#artifact-review {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--control-border-color);
+    border-radius: var(--border-radius);
+}
+
+#artifact-included dt {
+    margin-top: 0.75rem;
+    font-weight: 600;
+}
+
+#artifact-included dd {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#artifact-acknowledge {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--accent-color);
+}
+
+#artifact-output {
+    display: grid;
+    gap: 0.75rem;
+}
+
+#artifact-qr-preview {
+    display: block;
+    width: min(100%, 480px);
+    height: auto;
+    margin-inline: auto;
+    background: #FFFFFF;
+    image-rendering: pixelated;
+}
+
+#artifact-capacity,
+#artifact-status {
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}

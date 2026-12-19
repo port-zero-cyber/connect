@@ -1,0 +1,3 @@
+# Preserve verified third-party artifact bytes across platforms.
+assets/vendor/qrcodegen-v1.8.0-es6.js -text whitespace=-blank-at-eol
+docs/third-party/jsqr-1.4.0-LICENSE.txt -text whitespace=-blank-at-eof

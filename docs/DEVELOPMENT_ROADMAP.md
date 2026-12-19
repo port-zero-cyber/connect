@@ -163,7 +163,13 @@ authorize production publication.
 
 ## 6. Project Status
 
-Current phase: Phase 1 - Project Foundation.
+Current phase: Phase 4 - Contact and QR Generation.
 
-Application implementation has not commenced.
-Functional and security acceptance remains pending.
+Phases 1 through 3 are complete at engineering level.
+Phase 4 implementation and local regression have passed.
+
+Phase 4 closeout requires exact-commit CI verification.
+Phase 5 implementation has not commenced.
+
+See PHASE_4_VERIFICATION.md for engineering evidence.
+Final functional, security and release acceptance remains pending.

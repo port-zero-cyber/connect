@@ -4,7 +4,11 @@ Document version: 1.0
 Target release: 1.0.0
 Date: 2026-12-18
 Owner: Richard Kelly
-Status: Design baseline; controls not yet implemented
+Status: Design baseline with bounded engineering evidence
+
+Current implementation evidence is recorded in
+PHASE_4_VERIFICATION.md. Final security acceptance
+and residual risk approval remain pending.
 
 ## 1. Purpose
 

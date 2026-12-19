@@ -44,7 +44,14 @@ for published application releases.
 - 67 product requirements defined.
 - 14 threats identified.
 - 18 acceptance criteria groups defined.
-- Functional and security implementation pending.
+- Established engineering infrastructure and automated CI.
+- Implemented validated contact creation and customization.
+- Implemented disclosure-filtered contact previews.
+- Implemented local contact and website QR generation.
+- Implemented PNG, SVG and VCF downloads.
+- Implemented payload-bound artifact authorization.
+- Verified 46 native and 120 browser regression executions.
+- Phase 4 exact-commit CI verification pending.
 - Release acceptance pending.
 
 No application release or production deployment

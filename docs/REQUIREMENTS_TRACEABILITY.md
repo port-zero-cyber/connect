@@ -12,7 +12,11 @@ Owner: Richard Kelly
 - Identified threats: 14
 - Mapped threats: 14
 - Acceptance criteria groups: 18
-- Verified criteria: 0
+- Formally accepted release criteria: 0
+
+Phase 4 engineering evidence is recorded in
+PHASE_4_VERIFICATION.md. Release criteria remain
+PENDING until applicable verification and approval.
 
 Coverage represents design traceability, not test execution.
 Primary mappings do not exclude additional supporting tests.
