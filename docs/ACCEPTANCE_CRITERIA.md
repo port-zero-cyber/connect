@@ -4,7 +4,7 @@ Document version: 1.0
 Target release: 1.0.0
 Date: 2026-12-18
 Owner: Richard Kelly
-Status: 15 PASS; 3 PENDING; release not authorized
+Status: 16 PASS; 2 PENDING; release not authorized
 
 ## Acceptance Governance
 
@@ -240,7 +240,7 @@ Acceptance criteria:
 
 Normal text meets the 4.5:1 contrast requirement. Keyboard navigation, focus indicators, labels and applicable WCAG 2.2 AA criteria are verified. Invalid theme values cannot inject CSS or trigger network requests.
 
-Status: PENDING
+Status: PASS
 
 ## AC-017 - Deterministic artifact generation
 

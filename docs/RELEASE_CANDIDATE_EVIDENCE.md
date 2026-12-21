@@ -451,6 +451,25 @@ Verification: Owner-reported complete local execution.
 - AC-018 awaits exact-commit CI and owner acceptance.
 - No Production deployment authorized.
 
+## Step 5.23.39e - Formal AC-016 Owner Acceptance
+
+Date: December 21, 2026
+Candidate SHA: ef21f0a52dd89d781e22002bfb8638f714f094c5
+Owner decision: AC-016 formally ACCEPTED for v1.0.0.
+
+- Complete local regression: 77/77 native and 321/321 browser PASS.
+- GitHub Actions engineering CI #6: SUCCESS.
+- Final manual accessibility UAT: 4/4 checks PASS.
+- Existing accessibility and security safeguards retained.
+- Previously documented accessibility-audit limitations accepted.
+- Full WCAG 2.2 A/AA conformance is NOT established or claimed.
+- Multilingual-content limitations remain documented.
+- Known accessibility defects are not waived by this acceptance.
+- AC-016 status: PASS by explicit owner disposition.
+- Formal acceptance: 16 PASS; 2 PENDING.
+- AC-001 and AC-018 remain PENDING.
+- No merge, release, publication or deployment authorized.
+
 ## Release Boundary
 
 This document does not authorize a commit, push, publication,

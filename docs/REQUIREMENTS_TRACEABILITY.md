@@ -12,11 +12,11 @@ Owner: Richard Kelly
 - Identified threats: 14
 - Mapped threats: 14
 - Acceptance criteria groups: 18
-- Formally accepted release criteria: 15
+- Formally accepted release criteria: 16
 
 Phase 4 engineering evidence is recorded in
 PHASE_4_VERIFICATION.md. Formal owner acceptance has
-established 15 PASS criteria. AC-001, AC-016 and
+established 16 PASS criteria. AC-001 and
 AC-018 remain PENDING. Publication is not authorized.
 
 Coverage represents design traceability, not test execution.
@@ -53,9 +53,9 @@ Primary mappings do not exclude additional supporting tests.
 | CON-FUN-019 | AC-006 | PASS |
 | CON-FUN-020 | AC-009 | PASS |
 | CON-NFR-001 | AC-004 | PASS |
-| CON-NFR-002 | AC-016 | PENDING |
-| CON-NFR-003 | AC-016 | PENDING |
-| CON-NFR-004 | AC-016 | PENDING |
+| CON-NFR-002 | AC-016 | PASS |
+| CON-NFR-003 | AC-016 | PASS |
+| CON-NFR-004 | AC-016 | PASS |
 | CON-NFR-005 | AC-004 | PASS |
 | CON-NFR-006 | AC-007 | PASS |
 | CON-NFR-007 | AC-009 | PASS |
@@ -85,12 +85,12 @@ Primary mappings do not exclude additional supporting tests.
 | CON-THM-001 | AC-015 | PASS |
 | CON-THM-002 | AC-015 | PASS |
 | CON-THM-003 | AC-015 | PASS |
-| CON-THM-004 | AC-016 | PENDING |
-| CON-THM-005 | AC-016 | PENDING |
+| CON-THM-004 | AC-016 | PASS |
+| CON-THM-005 | AC-016 | PASS |
 | CON-THM-006 | AC-015 | PASS |
 | CON-THM-007 | AC-015 | PASS |
 | CON-THM-008 | AC-015 | PASS |
-| CON-THM-009 | AC-016 | PENDING |
+| CON-THM-009 | AC-016 | PASS |
 | CON-THM-010 | AC-009 | PASS |
 | CON-THM-011 | AC-015 | PASS |
 
@@ -108,7 +108,7 @@ Primary mappings do not exclude additional supporting tests.
 | THR-008 | AC-010 | PASS |
 | THR-009 | AC-009, AC-012, AC-017 | PASS |
 | THR-010 | AC-002, AC-003, AC-018 | PENDING |
-| THR-011 | AC-015, AC-016 | PENDING |
+| THR-011 | AC-015, AC-016 | PASS |
 | THR-012 | AC-001, AC-018 | PENDING |
 | THR-013 | AC-004, AC-005, AC-009 | PASS |
 | THR-014 | AC-006 | PASS |
