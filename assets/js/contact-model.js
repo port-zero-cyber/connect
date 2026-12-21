@@ -173,7 +173,7 @@
             contact.email &&
             !/^[^\s@<>(),;:"\\]+@[^\s@<>(),;:"\\]+\.[^\s@<>(),;:"\\]+$/.test(contact.email)
         ) {
-            fail("email", "Invalid email address format.");
+            fail("email", "Enter an email address such as name@example.com.");
         }
 
         if (
@@ -181,7 +181,10 @@
             (!/^\+?[0-9(). -]+$/.test(contact.telephone) ||
              !/[0-9]/.test(contact.telephone))
         ) {
-            fail("telephone", "Invalid telephone format.");
+            fail("telephone",
+                "Enter a telephone number using digits, optionally " +
+                "with +, spaces, parentheses, periods or hyphens. " +
+                "Example: +1 (555) 010-2040.");
         }
 
         contact.links = normalizeLinks(

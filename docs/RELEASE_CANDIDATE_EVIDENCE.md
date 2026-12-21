@@ -325,6 +325,42 @@ Disposition:
   represented as tested by that run.
 - Any subsequent documentation commit requires its
   own controlled verification and authorization.
+## AC16-001 Input Purpose Verification - December 20, 2026
+
+- Baseline: b1099a502e2ef0f75f71d15b6adde1f39a5eeb22.
+- Eleven approved standardized input-purpose attributes
+  implemented locally in create/index.html.
+- Focused Playwright regression added:
+  tests/browser/input-purpose.spec.mjs.
+- ESLint: PASS.
+- Focused Chromium, Firefox and WebKit regression:
+  33/33 PASS.
+- Explicit disclosure, validation, reset and network
+  safeguards verified by focused regression.
+- Native Microsoft Edge autofill UAT: NOT OFFERED.
+- Native autofill behavior therefore remains unverified;
+  this is not a failed accessibility test.
+- Browser-managed autofill remains outside application
+  storage and retention controls.
+- Complete WCAG 2.2 Level A/AA conformance has not
+  been established.
+- AC-016 remains PENDING.
+- Changes remain local and uncommitted.
+
+## Generated HTML Accessibility UAT - December 20, 2026
+
+- Environment: downloaded standalone HTML in
+  Microsoft Edge on Windows.
+- Test data: synthetic contact and website link.
+- Keyboard navigation and visible focus: PASS.
+- Windows Narrator heading/link announcements: PASS.
+- Native browser zoom at 200%: PASS.
+- Result: owner-reported PASS.
+- No accessibility defect reported in this UAT.
+- This bounded UAT does not establish complete
+  WCAG 2.2 Level A/AA conformance.
+- AC-016 remains PENDING.
+
 ## Formal Acceptance Decision - Step 5.23.30
 
 Owner decision: APPROVED, December 20, 2026.
@@ -354,6 +390,67 @@ PENDING counts without altering historical evidence.
 
 No production release, merge, tag, GitHub Release,
 repository metadata change or deployment is authorized.
+## Focused Accessibility Reconciliation - December 21, 2026
+
+- Step 5.23.38c1: focused accessibility verification PASS.
+- WCAG 2.4.11: 77 focus targets inspected.
+- WCAG 2.5.3: 10 representative labels checked.
+- Validation messages: 4/4 captured and associated.
+- Unexpected HTTP(S) requests: zero observed.
+- Step 5.23.38d1-R: error guidance improved.
+- Email and telephone validation rules unchanged.
+- Native regression: 10/10 PASS.
+- Chromium, Firefox, WebKit: 9/9 PASS.
+- Focused ESLint: PASS.
+- Owner-reported local verification.
+- Existing accessibility UAT evidence retained.
+- Five-file local working-tree inventory preserved.
+- Complete WCAG 2.2 A/AA conformance not established.
+- Existing owner-approved audit limitation retained.
+- AC-016 remains formally PENDING.
+- No staging, commit, push, merge or deployment.
+
+## Step 5.23.38j - Image-Dimension Accessibility Evidence
+
+Date: December 21, 2026
+Verification: Owner-reported local execution.
+
+- WCAG 2.2 SC 3.3.3: targeted image-dimension guidance improved.
+- Message identifies permitted dimensions and pixel-count limits.
+- Maximum dimension remains 4,096 pixels per side.
+- Maximum total pixel count remains 12,000,000.
+- No image-processing or validation-rule changes.
+- Chromium: 4/4 PASS.
+- Firefox: 4/4 PASS.
+- WebKit: 4/4 PASS.
+- Total focused browser regression: 12/12 PASS.
+- Focused ESLint: PASS.
+- Seven-file working-tree inventory verified.
+- Existing accessibility evidence remains applicable.
+- Complete WCAG 2.2 A/AA conformance not established.
+- Previously accepted audit limitation remains documented.
+- AC-016 remains formally PENDING.
+- No staging, commit, push, merge, release or deployment.
+
+## Step 5.23.39b - Full Local Release Candidate Verification
+
+Date: December 21, 2026
+Starting commit: b1099a502e2ef0f75f71d15b6adde1f39a5eeb22
+Verification: Owner-reported complete local execution.
+
+- Full ESLint: PASS.
+- Native unit tests: 77/77 PASS.
+- Chromium: 107/107 PASS.
+- Firefox: 107/107 PASS.
+- WebKit: 107/107 PASS.
+- Total browser tests: 321/321 PASS.
+- Seven-file SHA256 verification: PASS.
+- Protected root index.html unchanged.
+- AC-001 remains PENDING.
+- AC-016 remains PENDING.
+- AC-018 awaits exact-commit CI and owner acceptance.
+- No Production deployment authorized.
+
 ## Release Boundary
 
 This document does not authorize a commit, push, publication,

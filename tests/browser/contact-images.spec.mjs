@@ -170,7 +170,25 @@ test("Active formats, false signatures and oversized images are rejected", async
         buffer: excessive
     });
 
-    await expect(status).toContainText("Image dimensions exceed");
+    const dimensionGuidance =
+        "Unsupported image dimensions. Use a PNG or JPEG " +
+        "between 1 and 4,096 pixels per side, with no more " +
+        "than 12 million pixels total.";
+
+    await expect(status).toHaveText(dimensionGuidance);
+
+    // Test total pixel capacity separately from side limits.
+    const tooManyPixels = await raster(page);
+    tooManyPixels.writeUInt32BE(4000, 16);
+    tooManyPixels.writeUInt32BE(3001, 20);
+
+    await input.setInputFiles({
+        name: "too-many-pixels.png",
+        mimeType: "image/png",
+        buffer: tooManyPixels
+    });
+
+    await expect(status).toHaveText(dimensionGuidance);
 
     await input.setInputFiles({
         name: "oversized.png",

@@ -64,6 +64,9 @@ test("Invalid input retains draft and invalidates normalized state", async ({ pa
     await email.fill("invalid-email");
 
     await expect(email).toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator("#email-error")).toHaveText(
+        "email: Enter an email address such as name@example.com."
+    );
     await expect(page.getByRole("status")).toContainText("Correct the highlighted fields");
 
     expect(await readContact(page)).toBeNull();
@@ -73,6 +76,21 @@ test("Invalid input retains draft and invalidates normalized state", async ({ pa
     await email.fill("alex@example.com");
 
     await expect(email).toHaveAttribute("aria-invalid", "false");
+    await expect(page.locator("#email-error")).toBeEmpty();
+
+    const telephone = page.getByLabel("Telephone", { exact: true });
+
+    await telephone.fill("letters");
+    await expect(telephone).toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator("#telephone-error")).toHaveText(
+        "telephone: Enter a telephone number using digits, optionally " +
+        "with +, spaces, parentheses, periods or hyphens. " +
+        "Example: +1 (555) 010-2040."
+    );
+
+    await telephone.fill("+1 (555) 010-2040");
+    await expect(telephone).toHaveAttribute("aria-invalid", "false");
+    await expect(page.locator("#telephone-error")).toBeEmpty();
 
     expect((await readContact(page)).displayName).toBe("Alex Morgan");
 

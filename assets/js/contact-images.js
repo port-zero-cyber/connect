@@ -34,7 +34,11 @@
             height > MAX_DIMENSION ||
             width * height > MAX_PIXELS
         ) {
-            throw new Error("Image dimensions exceed supported limits.");
+            throw new Error(
+                "Unsupported image dimensions. Use a PNG or JPEG " +
+                "between 1 and 4,096 pixels per side, with no more " +
+                "than 12 million pixels total."
+            );
         }
     }
 
