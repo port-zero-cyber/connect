@@ -168,16 +168,18 @@ Current phase: Phase 6 - Integrated Release Verification.
 Phases 1 through 5 have reached local engineering implementation.
 Printability is deferred beyond v1.0.0.
 
-The staged candidate has passed 77 native and 306 browser
-regression executions prior to the latest documentation
-and introductory-banner changes.
+The release candidate passed 77/77 native and 315/315 browser
+regression executions. GitHub Actions run #4 passed against
+commit 64dc9f91c2ff143b5d955c81d8998ee204b4b6d9.
 
 Three-browser offline HTML verification, representative
 accessibility testing, physical QR scanning and dependency
 security review have been completed locally.
 
-Final regression, exact-commit CI, release distribution,
-requirements acceptance and publication remain pending.
+Final regression and exact-commit CI are complete.
+Offline application files match the verified commit.
+Final distribution documentation, remaining acceptance
+requirements and publication remain pending.
 
 See PHASE_4_VERIFICATION.md for historical Phase 4 evidence.
 No public release or deployment is authorized.

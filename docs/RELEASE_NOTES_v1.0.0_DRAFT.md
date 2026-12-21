@@ -94,15 +94,21 @@ Source: https://github.com/port-zero-cyber/connect
 
 The existing /connect/ personal contact page is preserved.
 
-## Release Verification — Pending
+## Release Verification - Formal Acceptance Pending
 
-Before these notes may be published as final:
+Completed engineering evidence:
 
-- Complete final release-candidate regression.
-- Reconcile all 18 acceptance criteria.
-- Confirm applicable accessibility requirements.
-- Verify exact-commit GitHub Actions results.
-- Reconcile final offline distribution and checksums.
+- ESLint: PASS.
+- Native regression: 77/77 PASS.
+- Cross-browser regression: 315/315 PASS.
+- Exact-commit GitHub Actions run #4: SUCCESS.
+- Offline candidate application files: 35/35 exact matches.
+
+Remaining release requirements:
+
+- Reconcile all 18 formal acceptance criteria.
+- Confirm remaining applicable accessibility requirements.
+- Finalize offline ZIP instructions and checksum.
 - Obtain explicit owner release authorization.
 - Verify published builder and legacy contact-page routes.
 

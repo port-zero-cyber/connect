@@ -2,7 +2,7 @@
 
 Target release: v1.0.0
 Checkpoint: Step 5.23.11
-Status: Pre-commit evidence reconciliation; release acceptance pending.
+Status: Exact-commit CI verified; formal acceptance and release pending.
 
 ## Governance
 
@@ -95,26 +95,265 @@ Status: Local engineering verification PASS.
   resolve the theme regression failures.
 - Protected /connect/ page unchanged.
 - Local staged candidate: 76 files at verification.
-- Exact release-candidate commit: not yet created.
-- Exact-commit CI: pending.
+- Exact release-candidate commit: 64dc9f91c2ff143b5d955c81d8998ee204b4b6d9.
+- Exact-commit CI: GitHub Actions run #4, SUCCESS.
 - Formal AC-001 through AC-018 acceptance: pending.
 - Public release and deployment: not authorized.
 
 This evidence supersedes earlier local regression counts
 for the current candidate. Prior results remain historical.
+## Post-CI Acceptance Evidence - Step 5.23.23
+
+Engineering verification:
+- Exact release-candidate commit:
+  64dc9f91c2ff143b5d955c81d8998ee204b4b6d9
+- GitHub Actions engineering workflow run #4:
+  https://github.com/port-zero-cyber/connect/actions/runs/50700355466
+- CI conclusion: SUCCESS.
+- Dependency audit, ESLint, native regression,
+  three-browser regression and repository integrity: PASS.
+- Local native regression: 77/77 PASS.
+- Local browser regression: 315/315 PASS.
+
+Offline distribution:
+- Original candidate ZIP SHA256:
+  518A37C47E5FCB21022BB16DCD18487E66AD6D35F54B2EA047F4A7D9D9D09944
+- Archive files: 37.
+- Repository files matching the exact commit: 35/35.
+- Package-only documents inspected: 2.
+- Content mismatches: 0.
+- Reconciled offline distribution:
+  4o11o-v1.0.0-offline-candidate-ci4.zip
+- Reconciled SHA256:
+  A0A02A2C90E6ACBB760F0E93A7674D82FC57AA489602B0DC8F2E1F8C3BD124AC
+- Reconciled archive files: 37.
+- Exact-commit application file matches: 35/35.
+- START_HERE.txt updated to reflect successful CI run #4.
+- THIRD_PARTY_NOTICES.txt unchanged.
+- Original offline candidate preserved for audit evidence.
+- Final distribution remains local and unreleased.
+- Offline distribution publication remains unauthorized.
+
+Physical-device evidence (owner-reported):
+- iPhone 17 Pro, built-in Camera: contact scan/import PASS.
+- Samsung Galaxy S26, built-in Camera:
+  contact scan/import PASS.
+- Full-screen conference QR scanning on both devices: PASS.
+- Website QR scanning was previously reported PASS;
+  device-specific evidence was not recorded.
+
+Accessibility evidence:
+- Preset text and control contrast tests: PASS.
+- Effective checkbox label targets: 16/16 at least
+  24 by 24 CSS pixels.
+- Three undersized text links reviewed; no target-size
+  defect identified in the tested layout.
+- Keyboard navigation: 66 distinct tab stops.
+- Two multiline-link center-point findings resolved by
+  testing actual text regions: 18/18 samples clear each.
+- Programmatic focus visibility: 66/66.
+- Simulated 200% text resizing at 1280px and 320px:
+  no detected clipping or horizontal overflow.
+- Enhanced text spacing at 1280px and 320px:
+  no detected clipping or horizontal overflow.
+- Microsoft Edge with Windows Narrator: owner-reported
+  manual UAT PASS for headings, labels, checkbox states,
+  validation and status announcements.
+- Diagnostic text-spacing styles used an isolated
+  test-browser CSP bypass; application CSP was unchanged.
+- These observations do not establish complete
+  WCAG 2.2 AA conformance.
+
+Governance:
+- AC-001 through AC-018 remain formally PENDING.
+- Final owner acceptance remains required.
+- No merge, release, tag or deployment is authorized.
 ## Outstanding Release Activities
 
-1. Reconcile remaining functional and accessibility evidence.
-2. Prepare downloadable offline application distribution.
-3. Complete selected 4o11o logo and branding integration.
-4. Prepare public README, repository metadata and release materials.
-5. Run final regression against the completed release candidate.
-6. Commit only after explicit authorization.
-7. Verify CI against the exact release-candidate commit.
-8. Obtain explicit owner acceptance and deployment authorization.
-9. Verify deployed routes, published builder and original /connect/ page.
-10. Verify the final attribution destination and published landing-page QR.
+1. Complete formal AC-001 through AC-018 acceptance review.
+2. Resolve or explicitly accept remaining applicable
+   accessibility and other residual risks.
+3. Reconcile START_HERE.txt and final offline ZIP checksum.
+4. Obtain explicit owner authorization for release operations.
+5. Verify published routes, builder and protected /connect/.
+6. Verify final attribution destination and published QR.
+## Conditional Pre-Release Acceptance Review - Step 5.23.26
 
+Review basis:
+- Authoritative AC-001 through AC-018 requirements.
+- Requirements and threat traceability.
+- Exact release-candidate commit:
+  64dc9f91c2ff143b5d955c81d8998ee204b4b6d9.
+- GitHub Actions workflow run #4: SUCCESS.
+- Native regression: 77/77 PASS.
+- Browser regression: 315/315 PASS.
+- Offline distribution: 35/35 application files matched.
+- Physical-device QR and Windows Narrator UAT.
+- Focused accessibility and security verification.
+
+Conditional assessment:
+
+1. AC-002, AC-004 through AC-011, AC-013 through
+   AC-015, and AC-017:
+   Supporting engineering evidence is available.
+   These 13 criteria are ready for individual owner
+   acceptance review, not automatically accepted.
+
+2. AC-003 - Dependency provenance:
+   MIT licensing, pinned dependency integrity,
+   source reconciliation and npm audit evidence
+   are available. The QR library upstream release
+   lacked a publisher-provided digest.
+   Explicit residual-risk disposition is required.
+
+   Owner residual-risk decision - December 20, 2026:
+   ACCEPTED for v1.0.0.
+   Scope: Absence of a publisher-issued cryptographic
+   digest for the vendored Nayuki QR encoder v1.8.0.
+   Existing source reconciliation, pinned SHA-256 integrity,
+   licensing review, dependency tests and CI safeguards
+   remain mandatory and unchanged.
+   This decision does not establish upstream authenticity,
+   waive other supply-chain controls or authorize future
+   dependency substitutions.
+   Reassess provenance when updating or replacing the
+   bundled dependency.
+   Formal AC-003 acceptance remains PENDING.
+   No commit, release or deployment is authorized.
+3. AC-012 - Physical interoperability:
+   Owner-reported iPhone 17 Pro and Samsung Galaxy S26
+   built-in Camera contact QR scanning/import: PASS.
+   Full-screen conference contact QR scanning: PASS.
+   Step 5.23.27 owner-reported physical-device verification:
+   - iPhone 17 Pro built-in Camera: website QR PASS.
+   - Samsung Galaxy S26 built-in Camera: website QR PASS.
+   - Both recognized https://example.com/ correctly.
+   - External website navigation was not required.
+   Supported contact and URL QR physical-device scenarios
+   now have PASS evidence on both platforms.
+   Formal AC-012 owner acceptance remains PENDING.
+
+4. AC-016 - Accessibility:
+   Keyboard navigation, focus indicators, representative
+   contrast checks, touch target inspection, simulated
+   200% text sizing, enhanced text spacing and Windows
+   Narrator manual UAT have supporting PASS results.
+   The two multiline-link center-point findings were
+   diagnostic false positives; actual text-region
+   hit samples were unobstructed.
+   Comprehensive WCAG 2.2 AA conformance has not
+   been established. Remaining applicable criteria
+   and residual risk require owner disposition.
+   The isolated diagnostic CSP bypass did not modify
+   the application's CSP.
+
+   AC-016 owner residual-risk decision - December 20, 2026:
+   ACCEPTED for v1.0.0.
+
+   Accepted scope:
+   The completed accessibility verification did not include
+   a comprehensive independent WCAG 2.2 Level AA audit
+   covering every applicable success criterion, supported
+   browser and assistive-technology combination.
+
+   Existing supporting evidence:
+   - Representative text and control contrast: PASS.
+   - Keyboard navigation and focus verification: PASS.
+   - Effective checkbox target inspection: PASS.
+   - Simulated 200% text resizing: PASS.
+   - Enhanced text-spacing inspection: PASS.
+   - Windows Narrator manual UAT: PASS.
+   - Responsive viewport verification: PASS.
+
+   Conditions:
+   - Do not claim certified or complete WCAG 2.2 AA
+     conformance based on the bounded verification.
+   - Retain existing accessibility and security safeguards.
+   - Evaluate and remediate identified accessibility defects.
+   - Reassess when material interface changes occur.
+   - Preserve applicable accessibility requirements.
+   - Do not treat untested criteria as verified.
+
+   This decision accepts the specified verification
+   limitation, not known accessibility defects.
+   Formal AC-016 acceptance remains PENDING.
+   No release, commit or deployment is authorized.
+   Native browser-zoom UAT - December 20, 2026:
+   - Environment: Microsoft Edge on Windows.
+   - Browser window approximately 1280 CSS pixels wide.
+   - Native browser zoom: 400%.
+   - Owner-reported result: PASS.
+   - All nine builder sections inspected.
+   - Form fields, buttons, sharing controls, previews
+     and a validation message remained usable.
+   - No horizontal page scrolling was required.
+   - Vertical scrolling was permitted.
+   - Zoom restored to 100% after inspection.
+   - This is bounded evidence supporting SC 1.4.10
+     Reflow, not a complete WCAG conformance audit.
+
+   Remaining accessibility evidence limitation:
+   - A complete criterion-by-criterion WCAG 2.2
+     Level A and AA applicability and evidence
+     inventory has not been established.
+   - Existing verification and owner-approved
+     residual-risk limitations remain documented.
+   - AC-016 remains formally PENDING.
+   - No claim of complete WCAG 2.2 AA conformance
+     is authorized by this evidence.
+5. AC-001 - Deployment and backward compatibility:
+   The protected personal contact page matches the
+   baseline. New public builder and information routes
+   are not yet published on main.
+   Published URL and backward compatibility verification
+   remain required after separately authorized deployment.
+   Any failure requires documented remediation.
+
+6. AC-018 - Release governance:
+   Exact-commit CI and engineering regression passed.
+   Formal owner acceptance and separate production
+   publication authorization remain outstanding.
+
+Disposition:
+- Conditional pre-release engineering review complete.
+- No criterion is formally accepted by this review.
+- AC-001 through AC-018 remain PENDING.
+- No residual risk is accepted by implication.
+- No production release, deployment, merge, tag,
+  GitHub Release or repository metadata update authorized.
+- Documentation edits staged after CI run #4 are not
+  represented as tested by that run.
+- Any subsequent documentation commit requires its
+  own controlled verification and authorization.
+## Formal Acceptance Decision - Step 5.23.30
+
+Owner decision: APPROVED, December 20, 2026.
+
+Formal PASS:
+- AC-002 through AC-015.
+- AC-017.
+
+Formal PENDING:
+- AC-001: Published-route and backward compatibility verification.
+- AC-016: Remaining applicable accessibility verification
+  and formal criterion disposition.
+- AC-018: Final release governance and owner approval.
+
+The owner accepted the documented, bounded AC-003
+dependency-provenance residual risk and the AC-016
+accessibility-verification residual risk separately.
+
+Risk acceptance does not waive other security or
+accessibility requirements.
+
+AC-012 physical-device evidence includes contact and
+URL QR verification on iPhone 17 Pro and Samsung Galaxy S26.
+
+This current decision supersedes earlier historical
+PENDING counts without altering historical evidence.
+
+No production release, merge, tag, GitHub Release,
+repository metadata change or deployment is authorized.
 ## Release Boundary
 
 This document does not authorize a commit, push, publication,

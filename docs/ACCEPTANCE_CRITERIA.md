@@ -4,7 +4,7 @@ Document version: 1.0
 Target release: 1.0.0
 Date: 2026-12-18
 Owner: Richard Kelly
-Status: Design baseline; verification pending
+Status: 15 PASS; 3 PENDING; release not authorized
 
 ## Acceptance Governance
 
@@ -44,7 +44,7 @@ Acceptance criteria:
 
 Downloaded application operates directly from the filesystem with networking disabled and without an application server. Source remains editable. No external runtime dependencies are required.
 
-Status: PENDING
+Status: PASS
 
 ## AC-003 - Licensing and dependency governance
 
@@ -58,7 +58,7 @@ Acceptance criteria:
 
 MIT license is present. Dependencies are justified, version-pinned and integrity-verified. Applicable third-party notices are preserved and security advisories reviewed.
 
-Status: PENDING
+Status: PASS
 
 ## AC-004 - Contact creation and responsive interface
 
@@ -72,7 +72,7 @@ Acceptance criteria:
 
 All approved contact fields operate correctly. Optional fields remain optional. Invalid or oversized values are handled safely. Untrusted text cannot execute. Supported desktop and mobile layouts remain usable.
 
-Status: PENDING
+Status: PASS
 
 ## AC-005 - Image processing security
 
@@ -86,7 +86,7 @@ Acceptance criteria:
 
 Supported raster images are validated and re-encoded locally. Invalid signatures, active formats, oversized files and excessive dimensions are rejected. Exported images contain no original embedded metadata.
 
-Status: PENDING
+Status: PASS
 
 ## AC-006 - Disclosure selection and preview
 
@@ -100,7 +100,7 @@ Acceptance criteria:
 
 Only explicitly selected information appears in contact-sharing artifacts. Preview and exported content agree. Backup disclosures are distinguished from public sharing. Users receive readable-data and unverified-identity notices.
 
-Status: PENDING
+Status: PASS
 
 ## AC-007 - vCard serialization
 
@@ -114,7 +114,7 @@ Acceptance criteria:
 
 Valid UTF-8 vCard files and contact QR payloads preserve intended contact information. Escaping and line endings are correct. Untrusted values cannot introduce unintended properties.
 
-Status: PENDING
+Status: PASS
 
 ## AC-008 - URL validation and website QR
 
@@ -128,7 +128,7 @@ Acceptance criteria:
 
 Supported website URLs encode correctly. Unsafe schemes and malformed destinations are rejected. Entering or previewing links does not trigger network requests. External navigation requires user action.
 
-Status: PENDING
+Status: PASS
 
 ## AC-009 - QR generation and artifact integrity
 
@@ -142,7 +142,7 @@ Acceptance criteria:
 
 PNG and SVG QR exports independently decode to the exact intended payload. Black-on-white presentation and four-module minimum quiet zone are preserved. Oversized payloads are rejected without silent truncation.
 
-Status: PENDING
+Status: PASS
 
 ## AC-010 - Standalone HTML export security
 
@@ -156,7 +156,7 @@ Acceptance criteria:
 
 Exported contact HTML is editable, script-free and safely encoded. Imported content cannot introduce executable markup or automatic remote resources. Generated SVG contains only controlled content.
 
-Status: PENDING
+Status: PASS
 
 ## AC-011 - Profile import and export
 
@@ -170,7 +170,7 @@ Acceptance criteria:
 
 Supported JSON profiles round-trip correctly. Unsupported versions, malformed structures, prohibited properties and oversized files are rejected without partial state changes.
 
-Status: PENDING
+Status: PASS
 
 ## AC-012 - Conference and physical-device compatibility
 
@@ -184,7 +184,7 @@ Acceptance criteria:
 
 Full-screen QR presentation remains readable. Physical iOS and Android devices successfully scan supported contact and URL QR codes and import supported contact data.
 
-Status: PENDING
+Status: PASS
 
 ## AC-013 - State reset and retention
 
@@ -198,7 +198,7 @@ Acceptance criteria:
 
 Reset clears application-managed contact state, previews and generated artifacts. Temporary object URLs are released. No contact data is persisted in application-managed browser storage.
 
-Status: PENDING
+Status: PASS
 
 ## AC-014 - Browser-local processing and network privacy
 
@@ -212,7 +212,7 @@ Acceptance criteria:
 
 Contact creation, customization and artifact generation operate locally with no unauthorized outbound requests. No accounts, backend, analytics or contact-data collection exist. Hosting-provider logging limitations are documented.
 
-Status: PENDING
+Status: PASS
 
 ## AC-015 - Theme customization
 
@@ -226,7 +226,7 @@ Acceptance criteria:
 
 All four presets work. Valid custom accents render correctly. Builder and card themes are independently configurable. Preferences survive user-controlled export and import. Reset restores defaults.
 
-Status: PENDING
+Status: PASS
 
 ## AC-016 - Accessibility and theme security
 
@@ -254,7 +254,7 @@ Acceptance criteria:
 
 Equivalent validated inputs and configuration produce identical serialized data and deterministic artifact contents. Any environment-dependent output limitations are explicitly documented.
 
-Status: PENDING
+Status: PASS
 
 ## AC-018 - Regression and release governance
 
