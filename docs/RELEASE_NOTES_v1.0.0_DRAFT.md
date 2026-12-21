@@ -1,6 +1,9 @@
 # 4o11o v1.0.0 — Create. Scan. Share.
 
-**DRAFT — NOT RELEASED**
+**Public builder released December 21, 2026.**
+
+No GitHub Release, version tag or offline ZIP is published yet.
+The historical draft filename is retained for traceability.
 
 4o11o is a free, open-source, browser-only digital
 contact card, landing-page and QR code generator.
@@ -58,15 +61,13 @@ website request metadata.
 
 ## Getting Started
 
-After the release is approved:
-
-1. Obtain the official offline distribution or public builder.
-2. Open create/index.html when using the offline package.
-3. Enter and customize your professional information.
-4. Review the information selected for sharing.
-5. Preview and download your page or QR artifacts.
-6. Optionally publish your HTML on a static host you control.
-7. Generate a website QR using the published HTTPS URL.
+1. Open https://port-zero-cyber.github.io/connect/create/ or open
+   create/index.html within a complete offline source folder.
+2. Enter and customize your professional information.
+3. Review and preview only information selected for sharing.
+4. Download your HTML page or desired QR/contact artifacts.
+5. Optionally publish your page on a static host you control.
+6. Generate a landing-page URL QR using that published HTTPS address.
 
 The application never publishes your landing page automatically.
 
@@ -75,7 +76,8 @@ The application never publishes your landing page automatically.
 - Modern desktop and mobile browsers are targeted.
 - Physical contact and website QR scanning has been tested.
 - Printable professional contact cards are deferred.
-- Full WCAG 2.2 AA release acceptance remains pending.
+- Full WCAG 2.2 A/AA conformance is not established or claimed;
+  documented accessibility and multilingual-content limitations remain.
 - QR codes do not authenticate a person's identity.
 - Generated website QR codes require a valid destination URL.
 - Offline editing does not automatically make a page public.
@@ -94,23 +96,16 @@ Source: https://github.com/port-zero-cyber/connect
 
 The existing /connect/ personal contact page is preserved.
 
-## Release Verification - Formal Acceptance Pending
+## Release Verification - Public Builder Accepted
 
-Completed engineering evidence:
-
-- ESLint: PASS.
-- Native regression: 77/77 PASS.
-- Cross-browser regression: 315/315 PASS.
-- Exact-commit GitHub Actions run #4: SUCCESS.
-- Offline candidate application files: 35/35 exact matches.
-
-Remaining release requirements:
-
-- Reconcile all 18 formal acceptance criteria.
-- Confirm remaining applicable accessibility requirements.
-- Finalize offline ZIP instructions and checksum.
-- Obtain explicit owner release authorization.
-- Verify published builder and legacy contact-page routes.
-
-No release tag, GitHub Release, deployment or publication
-is authorized by this draft.
+- Production source candidate: bf4401512eb9b49efc1ca45846a7d4200c82c1a0.
+- Engineering CI #7: SUCCESS (run 50825244553).
+- Regression: 77/77 native and 321/321 cross-browser PASS.
+- GitHub Pages deployment #50827279854: SUCCESS.
+- Public HTTP routes, live HTML generation, QR decoding and
+  existing contact page backward compatibility: PASS.
+- AC-001 through AC-018 formally owner-accepted: 18 PASS / 0 PENDING.
+- Original personal contact page /connect/ preserved.
+- Offline ZIP publication requires final package reconciliation
+  and separately authorized release distribution.
+- No tag, GitHub Release or offline ZIP is authorized by these notes.

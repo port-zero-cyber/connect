@@ -2,7 +2,7 @@
 
 Target release: v1.0.0
 Checkpoint: Step 5.23.11
-Status: Exact-commit CI verified; formal acceptance and release pending.
+Status: Public builder v1.0.0 live; 18 PASS / 0 PENDING; no tag or offline ZIP published.
 
 ## Governance
 
@@ -12,7 +12,7 @@ CI evidence, independent review, or owner release authorization.
 
 The original /connect/ page must remain unchanged.
 Printability is deferred beyond v1.0.0.
-No public deployment has been authorized.
+Controlled public deployment was separately authorized and completed on December 21, 2026.
 
 ## Existing Engineering Evidence
 
@@ -39,7 +39,7 @@ No public deployment has been authorized.
 
 ## Acceptance Evidence Mapping
 
-| Criterion | Existing evidence | Remaining disposition |
+| Criterion | Historical pre-release evidence | Earlier open items (superseded) |
 |---|---|---|
 | AC-001 | Protected root verified; local routes tested | Production routes and backward compatibility pending |
 | AC-002 | 37-file offline ZIP verified; 9/9 isolated browser smoke checks passed | Final release artifact and owner acceptance pending |
@@ -60,7 +60,7 @@ No public deployment has been authorized.
 | AC-017 | Existing deterministic artifact regression | Exact-candidate evidence mapping pending |
 | AC-018 | Local regression results | Exact-commit CI and owner approval pending |
 
-All formal acceptance criteria retain PENDING status.
+Historical pre-release snapshot; current formal acceptance is recorded in the final section.
 
 ## Offline Distribution Candidate — Step 5.23.13c
 
@@ -470,7 +470,46 @@ Owner decision: AC-016 formally ACCEPTED for v1.0.0.
 - AC-001 and AC-018 remain PENDING.
 - No merge, release, publication or deployment authorized.
 
+## Step 5.23.39l - v1.0.0 Public Builder Acceptance and Closure
+
+Date: December 21, 2026
+Production source candidate: bf4401512eb9b49efc1ca45846a7d4200c82c1a0
+Owner decisions: AC-018 and AC-001 formally ACCEPTED; controlled
+production publication and this release-record update authorized.
+
+- Engineering CI #7 (run 50825244553): SUCCESS on the exact
+  source commit; npm audit, ESLint, 77/77 native and 321/321
+  Chromium/Firefox/WebKit regression executions passed.
+- Main fast-forwarded from 7f081d985fc3661f053454112af6828d3f52f095
+  to bf4401512eb9b49efc1ca45846a7d4200c82c1a0; no forced update.
+- Pages deployment #50827279854: build, deployment and status
+  reporting SUCCESS for the exact production candidate.
+- Public /connect/, /connect/create/, /connect/about/ and
+  /connect/privacy/ all returned HTTP 200 with correct identities.
+- Essential CSS, JavaScript and branding assets returned HTTP 200.
+- Protected root index.html retained its original blob SHA
+  ae2e41a366e01ea0aa090ad67edd0c87a2954f70.
+- Live synthetic-contact entry, public preview, downloaded
+  script-free standalone HTML rendering with clickable links, and
+  independently decoded landing-page QR: PASS.
+- Original personal contact page and all four unchanged literal
+  external link href attributes: PASS.
+- No unexpected external browser requests or script errors
+  observed in the accepted bounded browser checks.
+- Earlier smoke-test failures were harness-only issues:
+  an extensionless temporary download path and normalized-versus-
+  literal URL comparison. Corrected checks passed; no source change.
+- Third-party linked website availability was not independently tested.
+- Formal v1.0.0 acceptance: 18 PASS / 0 PENDING.
+- Full WCAG 2.2 A/AA conformance is NOT established or claimed.
+  Previously documented multilingual-content/audit limitations and
+  residual-risk boundaries remain. Printability remains deferred.
+- No Git tag, GitHub Release or final offline ZIP has been
+  authorized, published or distributed by this closure.
+
 ## Release Boundary
 
-This document does not authorize a commit, push, publication,
-repository rename, or deployment.
+The owner separately authorized live builder deployment and this
+six-document documentation update. A version tag, GitHub Release,
+offline ZIP distribution, repository rename or unrelated application
+changes require separate approval.

@@ -2,9 +2,9 @@
 
 Document version: 1.0
 Target release: 1.0.0
-Date: 2026-12-18
+Date: 2026-12-21
 Owner: Richard Kelly
-Status: 16 PASS; 2 PENDING; release not authorized
+Status: 18 PASS; 0 PENDING; public builder v1.0.0 released December 21, 2026
 
 ## Acceptance Governance
 
@@ -30,7 +30,7 @@ Acceptance criteria:
 
 Static application routes resolve in the candidate environment. Existing personal contact information and published URLs remain functional. Production publication requires owner authorization.
 
-Status: PENDING
+Status: PASS
 
 ## AC-002 - Offline distribution and source portability
 
@@ -268,7 +268,7 @@ Acceptance criteria:
 
 Required unit, browser and security regressions pass against the release candidate. CI permissions are restricted. Evidence identifies the exact tested commit. No production release occurs without owner authorization.
 
-Status: PENDING
+Status: PASS
 
 ## Release Disposition
 
@@ -276,4 +276,6 @@ Supported results: PASS, FAIL, BLOCKED, PENDING.
 
 Failures and blockers require documented resolution.
 Residual risks require explicit owner acceptance.
-Production deployment remains separately authorized.
+Owner separately authorized controlled public v1.0.0 deployment on December 21, 2026.
+The public builder is live. Tags, GitHub Releases and offline ZIP distribution
+remain separately controlled.

@@ -6,7 +6,7 @@ engineering milestones and public releases.
 Version numbering follows Semantic Versioning
 for published application releases.
 
-## Unreleased - Target v1.0.0
+## v1.0.0 — December 21, 2026 (Public Builder)
 
 ### Project Foundation
 
@@ -65,8 +65,13 @@ for published application releases.
 - Implemented payload-bound artifact authorization.
 - Historical Phase 4 verification: 46 native and 120 browser executions.
 - Phase 5 local candidate: 77 native and 306 browser executions before the latest documentation and banner updates.
-- Exact-commit release-candidate CI verification pending.
-- Release acceptance pending.
+- Final regression: 77 native and 321 browser checks PASS.
+- Exact-commit engineering CI #7: SUCCESS (bf4401512eb9).
+- GitHub Pages deployment: SUCCESS (run 50827279854).
+- Live builder, HTML export, QR decoding and legacy page checks: PASS.
+- Formal release acceptance: AC-001 through AC-018 PASS (18/18).
 
-No application release or production deployment
-has been authorized.
+The public builder launched at `/connect/create/` December 21, 2026;
+the original `/connect/` page was preserved.
+No tag, GitHub Release or offline ZIP has yet been published.
+Full WCAG 2.2 A/AA conformance is not claimed; printing is deferred.

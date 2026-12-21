@@ -17,17 +17,16 @@ No accounts. No subscriptions. No application backend.
 
 ## Release Status
 
-**v1.0.0 — Unreleased release candidate**
+**v1.0.0 — Public builder released December 21, 2026**
 
-The application has completed substantial local engineering
-verification, including 77 native tests, 306 browser tests,
-physical QR scanning, and isolated offline distribution checks.
+[Open the free 4o11o builder](https://port-zero-cyber.github.io/connect/create/).
+The release passed 18/18 owner-accepted criteria, exact-commit
+engineering CI (77 native and 321 browser tests), and production
+functional and backward-compatibility verification.
 
-Final release-candidate regression, exact-commit CI, formal
-acceptance, and public deployment remain pending.
-
-The existing `/connect/` personal contact page is preserved.
-The `/connect/create/` public builder is not yet released.
+The existing [personal contact page](https://port-zero-cyber.github.io/connect/)
+remains unchanged. A Git tag, GitHub Release and downloadable offline
+ZIP have not yet been published.
 
 ## What You Can Create
 
@@ -112,12 +111,10 @@ is required for normal local use.
 An independently verified, 37-file offline ZIP candidate
 has been prepared. It is not yet published.
 
-Once the v1.0.0 release is authorized, the downloadable
-distribution will be available through
-[GitHub Releases](https://github.com/port-zero-cyber/connect/releases).
-
-Do not confuse the currently published `/connect/`
-personal page with the unreleased 4o11o builder.
+A downloadable distribution, version tag and formal
+[GitHub Release](https://github.com/port-zero-cyber/connect/releases)
+remain subject to separate authorization. The public builder is live
+at `/connect/create/`; `/connect/` remains the personal contact page.
 
 ## Privacy and Security
 
@@ -159,7 +156,9 @@ Chromium, Firefox and WebKit offline checks have passed.
 Physical contact and website QR scanning has also been
 verified locally.
 
-Formal WCAG 2.2 AA and release acceptance remain pending.
+All 18 project acceptance criteria have received owner approval.
+Full WCAG 2.2 A/AA conformance is not established or claimed;
+documented multilingual-content and accessibility-audit limitations remain.
 
 ## Open Source and Self-Hosting
 

@@ -2,7 +2,7 @@
 
 Document version: 1.0
 Target release: 1.0.0
-Date: 2026-12-18
+Date: 2026-12-21
 Owner: Richard Kelly
 
 ## Coverage Summary
@@ -12,12 +12,13 @@ Owner: Richard Kelly
 - Identified threats: 14
 - Mapped threats: 14
 - Acceptance criteria groups: 18
-- Formally accepted release criteria: 16
+- Formally accepted release criteria: 18
 
 Phase 4 engineering evidence is recorded in
 PHASE_4_VERIFICATION.md. Formal owner acceptance has
-established 16 PASS criteria. AC-001 and
-AC-018 remain PENDING. Publication is not authorized.
+established 18 PASS criteria. AC-001 and AC-018 were accepted
+following owner-authorized public deployment and live verification
+on December 21, 2026. No criterion remains pending.
 
 Coverage represents design traceability, not test execution.
 Primary mappings do not exclude additional supporting tests.
@@ -26,12 +27,12 @@ Primary mappings do not exclude additional supporting tests.
 
 | Requirement | Acceptance criterion | Status |
 |---|---|---|
-| CON-DST-001 | AC-001 | PENDING |
+| CON-DST-001 | AC-001 | PASS |
 | CON-DST-002 | AC-002 | PASS |
 | CON-DST-003 | AC-002 | PASS |
 | CON-DST-004 | AC-002 | PASS |
 | CON-DST-005 | AC-003 | PASS |
-| CON-DST-006 | AC-001 | PENDING |
+| CON-DST-006 | AC-001 | PASS |
 | CON-FUN-001 | AC-004 | PASS |
 | CON-FUN-002 | AC-004 | PASS |
 | CON-FUN-003 | AC-004 | PASS |
@@ -61,7 +62,7 @@ Primary mappings do not exclude additional supporting tests.
 | CON-NFR-007 | AC-009 | PASS |
 | CON-NFR-008 | AC-012 | PASS |
 | CON-NFR-009 | AC-017 | PASS |
-| CON-NFR-010 | AC-018 | PENDING |
+| CON-NFR-010 | AC-018 | PASS |
 | CON-NFR-011 | AC-003 | PASS |
 | CON-NFR-012 | AC-002 | PASS |
 | CON-SEC-001 | AC-014 | PASS |
@@ -74,8 +75,8 @@ Primary mappings do not exclude additional supporting tests.
 | CON-SEC-008 | AC-002 | PASS |
 | CON-SEC-009 | AC-011 | PASS |
 | CON-SEC-010 | AC-006 | PASS |
-| CON-SEC-011 | AC-018 | PENDING |
-| CON-SEC-012 | AC-001 | PENDING |
+| CON-SEC-011 | AC-018 | PASS |
+| CON-SEC-012 | AC-001 | PASS |
 | CON-SEC-013 | AC-010 | PASS |
 | CON-SEC-014 | AC-005 | PASS |
 | CON-SEC-015 | AC-003 | PASS |
@@ -107,9 +108,9 @@ Primary mappings do not exclude additional supporting tests.
 | THR-007 | AC-007 | PASS |
 | THR-008 | AC-010 | PASS |
 | THR-009 | AC-009, AC-012, AC-017 | PASS |
-| THR-010 | AC-002, AC-003, AC-018 | PENDING |
+| THR-010 | AC-002, AC-003, AC-018 | PASS |
 | THR-011 | AC-015, AC-016 | PASS |
-| THR-012 | AC-001, AC-018 | PENDING |
+| THR-012 | AC-001, AC-018 | PASS |
 | THR-013 | AC-004, AC-005, AC-009 | PASS |
 | THR-014 | AC-006 | PASS |
 
