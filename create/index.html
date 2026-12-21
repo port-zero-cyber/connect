@@ -6,23 +6,30 @@
     <meta name="description"
           content="4o11o - Free, open-source, security-first digital contact card and QR code generator.">
     <meta http-equiv="Content-Security-Policy"
-          content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+          content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="referrer" content="no-referrer">
     <title>4o11o | Create Your Contact Card</title>
     <link rel="stylesheet" href="../assets/css/themes.css">
     <link rel="stylesheet" href="../assets/css/application.css">
     <script src="../assets/js/contact-model.js" defer></script>
+    <script src="../assets/js/profile-codec.js" defer></script>
     <script src="../assets/js/contact-editor.js" defer></script>
     <script src="../assets/js/contact-preview.js" defer></script>
     <script src="../assets/js/contact-disclosure.js" defer></script>
     <script src="../assets/js/contact-images.js" defer></script>
     <script src="../assets/js/theme-controller.js" defer></script>
+    <script src="../assets/js/attribution-controller.js" defer></script>
     <script src="../assets/vendor/qrcodegen-v1.8.0-es6.js" defer></script>
     <script src="../assets/js/vcard-serializer.js" defer></script>
+    <script src="../assets/js/html-card-serializer.js" defer></script>
     <script src="../assets/js/qr-encoder.js" defer></script>
     <script src="../assets/js/artifact-generator.js" defer></script>
     <script src="../assets/js/artifact-controller.js" defer></script>
     <script src="../assets/js/artifact-view.js" defer></script>
+    <script src="../assets/js/profile-transaction.js" defer></script>
+    <script src="../assets/js/profile-view.js" defer></script>
+    <script src="../assets/js/conference-view.js" defer></script>
+    <script src="../assets/js/quick-start.js" defer></script>
     <script src="../assets/js/application-reset.js" defer></script>
 </head>
 <body>
@@ -30,7 +37,8 @@
 
     <header class="app-header">
         <div class="brand">
-            <span class="wordmark">4o11o</span>
+            <img class="brand-mark" src="../assets/branding/4o11o-orbit-header.png"
+                 width="650" height="360" alt="4o11o">
             <p class="brand-tagline">Get my 411.</p>
         </div>
         <p>Create. Scan. Share.</p>
@@ -38,19 +46,34 @@
 
     <main id="main-content" tabindex="-1">
         <section class="app-introduction" aria-labelledby="page-title">
-            <h1 id="page-title">Create your digital contact card</h1>
+            <h1 id="page-title">Create your landing page</h1>
             <p>Your identity. Your information. Your control.</p>
-            <p class="development-notice">
-                Development preview. Contact editing, QR generation and VCF downloads are available.
-                Standalone contact cards and profile portability are not yet available.
-            </p>
+            <p>Build an interactive landing page with images, biography and clickable links.
+               Download it, publish it yourself, then generate a QR pointing to that page.</p>
         </section>
+
+        <nav id="quick-start" class="quick-start" aria-labelledby="quick-start-heading">
+            <h2 id="quick-start-heading">Create. Scan. Share.</h2>
+            <p>Create your own interactive landing page. You choose exactly what appears on the public page.</p>
+            <ol class="quick-start-steps">
+                <li><a href="#displayName" data-start-target="name">1. Create your page</a></li>
+                <li><a href="#sharing-preview-title" data-start-target="preview">2. Preview your page</a></li>
+                <li><a href="#artifact-mode" data-start-target="export">3. Download landing page</a></li>
+                <li><a href="#publish-title" data-start-target="publish">4. Publish your page</a></li>
+                <li><a href="#artifact-landing-url" data-start-target="qr">5. Generate landing-page QR</a></li>
+            </ol>
+            <p class="quick-start-note">
+                Before downloading, <a href="#sharing-preferences" data-start-target="sharing">choose what to share</a>.
+                <a href="#contact-details" data-start-target="contact">Contact details</a>, themes and photos are optional.
+                Publishing is done by you; 4o11o never uploads your information.
+            </p>
+        </nav>
 
         <div class="builder-layout">
             <section class="editor-panel" aria-labelledby="editor-title">
-                <h2 id="editor-title">Contact information</h2>
+                <h2 id="editor-title">Your contact information</h2>
                 <p>All fields are optional while editing. A display name is required before sharing.</p>
-                <button type="button" id="reset-builder">Reset builder</button>
+
                 <p id="reset-status" aria-live="polite"></p>
                 <p id="editor-status" role="status">Initializing local contact editor.</p>
 
@@ -308,6 +331,21 @@
             Remove organization logo
         </button>
     </div>
+
+    <div class="editor-field">
+        <label for="organization-logo-2">Additional organization logo (optional)</label>
+        <input id="organization-logo-2" type="file" accept="image/png,image/jpeg"
+               autocomplete="off" aria-describedby="organization-logo-2-status">
+        <p id="organization-logo-2-status" aria-live="polite"></p>
+        <label class="disclosure-option">
+            <input id="share-organization-logo-2" type="checkbox"
+                   autocomplete="off" disabled>
+            Share additional organization logo
+        </label>
+        <button id="remove-organization-logo-2" type="button" disabled>
+            Remove additional organization logo
+        </button>
+    </div>
 </div>
                 </details>
 
@@ -335,6 +373,14 @@
             <option value="monochrome">Minimal Monochrome</option>
         </select>
     </div>
+
+    <label class="disclosure-option" for="attribution-enabled">
+        <input id="attribution-enabled" type="checkbox" checked autocomplete="off">
+        Show "Created using 4o11o." on my landing page (optional)
+    </label>
+    <p class="preview-notice">
+        Only "4o11o" is linked to the public builder. You can turn this footer off.
+    </p>
 
     <div class="editor-field">
         <label for="builder-accent">Application accent color</label>
@@ -383,21 +429,15 @@
 <label class="disclosure-option"><input type="checkbox" data-share-field="conference" autocomplete="off"> Share conference</label>
 </div>
                 </details>
+                <button type="button" id="reset-builder">Reset builder</button>
             </section>
 
             <section class="preview-panel" aria-labelledby="preview-title">
-                <h2 id="preview-title">Live preview</h2>
-
-                <p class="preview-notice">
-                    Private editing preview. Includes all validated draft information.
-                </p>
-
-                <div id="contact-preview" class="contact-preview" data-theme="default">
-                    <p>Your contact card will appear here.</p>
-                </div>
+                <h2 id="preview-title">Your public landing page</h2>
 
                 <section class="sharing-preview-panel" aria-labelledby="sharing-preview-title">
-                    <h3 id="sharing-preview-title">Selected information for sharing</h3>
+                    <h3 id="sharing-preview-title" tabindex="-1">Public sharing preview</h3>
+                    <p class="preview-notice">This preview includes only the fields you have selected to share.</p>
                     <p id="sharing-status" aria-live="polite"></p>
                     <div id="sharing-preview" class="contact-preview" data-theme="default"></div>
                     <p class="preview-notice">
@@ -406,14 +446,48 @@
                     </p>
                 </section>
 
+                <details id="private-preview-details" aria-label="Optional private draft preview">
+                    <summary>Private draft preview (optional)</summary>
+
+
+                <p class="preview-notice">
+                    Private editing preview. Includes all validated draft information.
+                </p>
+
+                <div id="contact-preview" class="contact-preview" data-theme="default">
+                    <p>Your contact card will appear here.</p>
+                </div>
+                </details>
+
                 <section class="export-panel" aria-labelledby="export-title">
-                    <h3 id="export-title">Create and share</h3>
+                    <h3 id="export-title" tabindex="-1">Download your landing page or create a QR</h3>
                     <label for="artifact-mode">Artifact type</label>
                     <select id="artifact-mode" autocomplete="off">
-                        <option value="contact">Contact QR code</option>
-                        <option value="website">Website QR code</option>
-                        <option value="vcf">Contact file (VCF)</option>
+                        <option value="html" selected>Landing Page (HTML)</option>
+                        <option value="landing">Landing Page QR (published page)</option>
+                        <optgroup label="Other formats (optional)">
+                            <option value="contact">Contact QR code</option>
+                            <option value="website">Website QR code</option>
+                            <option value="vcf">Contact file (VCF)</option>
+                        </optgroup>
                     </select>
+
+                    <div id="artifact-landing-row" hidden>
+                        <p id="artifact-landing-intro" class="landing-url-intro">
+                            First publish your downloaded HTML to GitHub Pages or another
+                            static host. Then paste the public HTTPS address below.
+                        </p>
+                        <label for="artifact-landing-url">Enter your published landing-page URL</label>
+                        <input id="artifact-landing-url" type="url" maxlength="2048"
+                               inputmode="url" autocomplete="off" autocapitalize="none"
+                               spellcheck="false" disabled
+                               placeholder="https://example.org/my-card/"
+                               aria-describedby="artifact-landing-intro artifact-landing-help">
+                        <p id="artifact-landing-help" class="preview-notice">
+                            This QR opens only the address entered here. 4o11o does not
+                            upload, embed, or check your page or its contents.
+                        </p>
+                    </div>
 
                     <div id="artifact-website-row" hidden>
                         <label for="artifact-website">Website to encode</label>
@@ -435,10 +509,9 @@
                         <h4>Selected information not included</h4>
                         <ul id="artifact-excluded"></ul>
 
-                        <p class="preview-notice">
-                            Visual themes are not included in QR or VCF artifacts.
-                            These artifacts contain readable, unencrypted information.
-                            Contact identities are self-reported and unverified.
+                        <p id="artifact-review-note" class="preview-notice" aria-live="polite">
+                            HTML landing pages include the selected card appearance and shared content.
+                            Review the public, unencrypted information before exporting.
                         </p>
 
                         <p id="artifact-capacity"></p>
@@ -471,13 +544,78 @@
                         <button id="download-vcf" type="button" disabled hidden>
                             Download VCF
                         </button>
+                        <button id="download-html" type="button" disabled hidden>Download landing page</button>
                     </div>
 
-                    <button type="button" disabled>Download contact card</button>
                     <p class="preview-notice">
-                        Standalone HTML contact card export is planned for Phase 5.
+                        Standalone HTML includes selected contact information,
+                        website labels, selected images and card appearance.
+                        Review the shared preview before authorizing export.
                     </p>
                 </section>
+
+                <section id="publish-guide" class="export-panel" aria-labelledby="publish-title">
+                    <h3 id="publish-title" tabindex="-1">Publish your landing page (manual)</h3>
+                    <p>Once your reviewed HTML has been downloaded, make it accessible through a public HTTPS address you control.</p>
+                    <ol>
+                        <li>Review the downloaded HTML and save it as <code>index.html</code> if required by your host.</li>
+                        <li>Upload that file to your own GitHub Pages repository or another static website host. Publishing is separate from 4o11o.</li>
+                        <li>Open your published HTTPS page yourself to check the images, biography and links. Then use step 5 to make its QR code.</li>
+                    </ol>
+                    <p class="preview-notice">Only publish information you want the public to read. A host may log visits. Editing your page requires republishing the HTML; the QR remains valid when its URL stays the same.</p>
+                    <p><a href="https://docs.github.com/en/pages/quickstart" target="_blank" rel="noopener noreferrer">GitHub Pages setup instructions (optional external site)</a></p>
+                </section>
+
+                <details id="more-tools" class="more-tools" aria-labelledby="more-tools-heading">
+                    <summary id="more-tools-heading">Advanced tools (optional)</summary>
+                    <p class="preview-notice">Conference display and private profile backups are available when you need them.</p>
+
+                <section id="conference-presentation" class="export-panel"
+                         aria-labelledby="conference-presentation-title">
+                    <h3 id="conference-presentation-title">Conference presentation</h3>
+                    <p class="preview-notice">
+                        Present only a reviewed contact or website QR code.
+                        Anyone who scans it can read the selected information.
+                    </p>
+                    <button id="conference-open" type="button" disabled>
+                        Present QR code
+                    </button>
+                </section>
+
+                <section id="private-profile" class="export-panel" aria-labelledby="profile-title">
+                    <h3 id="profile-title">Private profile backup</h3>
+                    <p id="profile-backup-warning" class="development-notice">
+                        A profile includes complete contact information and images,
+                        including information not selected for public sharing.
+                        The file is not encrypted. Store and distribute it carefully.
+                    </p>
+                    <button id="profile-review-backup" type="button">Review private backup</button>
+                    <section id="profile-backup-review" hidden aria-labelledby="profile-backup-review-title">
+                        <h4 id="profile-backup-review-title">Information in your private backup</h4>
+                        <div id="profile-backup-details"></div>
+                        <label class="disclosure-option">
+                            <input id="profile-backup-acknowledge" type="checkbox" autocomplete="off" disabled>
+                            I reviewed the complete backup and understand it is unencrypted and may contain private information.
+                        </label>
+                    </section>
+                    <button id="profile-download" type="button" disabled>Download private JSON profile</button>
+                    <label for="profile-import-file">Import private JSON profile</label>
+                    <input id="profile-import-file" type="file" accept=".json,application/json" autocomplete="off" aria-describedby="profile-import-notice">
+                    <p id="profile-import-notice" class="preview-notice">
+                        Choose a supported local JSON profile up to 5 MiB. Review it before replacing the current draft.
+                        Existing downloads are not deleted. Sharing preferences are restored, but previous artifact authorization is not.
+                    </p>
+                    <section id="profile-import-review" hidden aria-labelledby="profile-import-review-title">
+                        <h4 id="profile-import-review-title">Review profile before replacement</h4>
+                        <div id="profile-import-details"></div>
+                        <p class="development-notice">Confirming replaces the current draft, images, sharing preferences and themes.</p>
+                        <button id="profile-import-confirm" type="button" disabled>Replace current draft with reviewed profile</button>
+                    </section>
+                    <button id="profile-import-cancel" type="button" disabled>Cancel profile import</button>
+                    <p id="profile-status" aria-live="polite"></p>
+                </section>
+
+                </details>
 
                 <p class="disclosure-notice">
                     Shared QR codes and exported contact files may contain
@@ -495,7 +633,26 @@
         </aside>
     </main>
 
+    <dialog id="conference-dialog" aria-labelledby="conference-heading"
+            aria-describedby="conference-notice">
+        <div id="conference-stage">
+            <button id="conference-close" type="button">Exit conference view</button>
+            <h2 id="conference-heading">Reviewed QR code</h2>
+            <img id="conference-qr" alt="Reviewed QR code ready to scan">
+            <p id="conference-notice">
+                This QR code contains readable information selected for sharing.
+                Contact identities are user-provided and unverified.
+                Press Escape or use Exit conference view to close.
+            </p>
+            <p id="conference-status" aria-live="polite"></p>
+        </div>
+    </dialog>
+
     <footer class="app-footer">
+        <nav id="project-info-nav" aria-label="Project information">
+            <a href="../about/index.html">About 4o11o</a> |
+            <a href="../privacy/index.html">Privacy</a>
+        </nav>
         <p>4o11o | Free | Open Source | MIT License</p>
     </footer>
 </body>

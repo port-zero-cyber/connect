@@ -101,7 +101,6 @@ AC-017.
 - Implement script-free standalone HTML exports.
 - Implement JSON profile import and export.
 - Implement full-screen conference presentation.
-- Implement printable professional contact cards.
 - Establish downloadable offline distribution.
 - Verify direct local filesystem operation.
 - Verify physical iOS and Android compatibility.
@@ -144,6 +143,7 @@ and successful post-publication verification.
 
 ## 4. Deferred Enhancements
 
+- Printable professional contact cards.
 - Printable conference badge templates.
 - Smartphone lock screen exports.
 - Multiple-profile management interface.
@@ -163,13 +163,21 @@ authorize production publication.
 
 ## 6. Project Status
 
-Current phase: Phase 4 - Contact and QR Generation.
+Current phase: Phase 6 - Integrated Release Verification.
 
-Phases 1 through 3 are complete at engineering level.
-Phase 4 implementation and local regression have passed.
+Phases 1 through 5 have reached local engineering implementation.
+Printability is deferred beyond v1.0.0.
 
-Phase 4 closeout requires exact-commit CI verification.
-Phase 5 implementation has not commenced.
+The staged candidate has passed 77 native and 306 browser
+regression executions prior to the latest documentation
+and introductory-banner changes.
 
-See PHASE_4_VERIFICATION.md for engineering evidence.
-Final functional, security and release acceptance remains pending.
+Three-browser offline HTML verification, representative
+accessibility testing, physical QR scanning and dependency
+security review have been completed locally.
+
+Final regression, exact-commit CI, release distribution,
+requirements acceptance and publication remain pending.
+
+See PHASE_4_VERIFICATION.md for historical Phase 4 evidence.
+No public release or deployment is authorized.

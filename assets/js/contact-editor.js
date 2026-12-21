@@ -16,7 +16,7 @@
         errorElement.textContent = message;
     }
 
-    function validateDraft() {
+    function validateDraft(notify = true) {
         validatedContact = null;
 
         validatedLinkSlots = Object.freeze([]);
@@ -70,7 +70,9 @@
 
         if (invalid) {
             status.textContent = "Correct the highlighted fields. Your draft has been retained.";
-            panel.dispatchEvent(new Event("follow:contact-change"));
+            if (notify) {
+                panel.dispatchEvent(new Event("follow:contact-change"));
+            }
             return;
         }
 
@@ -81,7 +83,9 @@
             ? "Contact draft validated locally."
             : "Draft valid. A display name is required before sharing.";
 
-        panel.dispatchEvent(new Event("follow:contact-change"));
+        if (notify) {
+            panel.dispatchEvent(new Event("follow:contact-change"));
+        }
     }
 
     function updateLinkCapacity() {
@@ -117,8 +121,60 @@
 
     panel.addEventListener("input", validateDraft);
 
+    function prepareProfileRestore(input) {
+        const contact = model.normalizeContact(input);
+        const previousFields = fields.map(control => control.value);
+        const previousRows = rows.map(row => ({
+            hidden: row.hidden,
+            values: [...row.querySelectorAll("input:not([type=checkbox])")]
+                .map(control => control.value)
+        }));
+
+        function apply() {
+            for (const control of fields) {
+                control.value = contact[control.dataset.contactField];
+            }
+
+            for (const [index, row] of rows.entries()) {
+                const slot = row.dataset.linkRow;
+                const link = contact.links[index];
+
+                document.getElementById(`link-label-${slot}`).value = link?.label || "";
+                document.getElementById(`link-url-${slot}`).value = link?.url || "";
+                row.hidden = index >= Math.max(1, contact.links.length);
+            }
+
+            updateLinkCapacity();
+            validateDraft(false);
+
+            if (JSON.stringify(validatedContact) !== JSON.stringify(contact)) {
+                throw new Error("Profile editor restoration mismatch.");
+            }
+        }
+
+        function rollback() {
+            fields.forEach((control, index) => {
+                control.value = previousFields[index];
+            });
+
+            rows.forEach((row, index) => {
+                row.hidden = previousRows[index].hidden;
+                [...row.querySelectorAll("input:not([type=checkbox])")]
+                    .forEach((control, position) => {
+                        control.value = previousRows[index].values[position];
+                    });
+            });
+
+            updateLinkCapacity();
+            validateDraft(false);
+        }
+
+        return Object.freeze({ apply, rollback });
+    }
+
     Object.defineProperty(window, "FollowContactEditor", {
         value: Object.freeze({
+            prepareProfileRestore,
             reset() {
                 for (const control of fields) {
                     control.value = "";

@@ -97,6 +97,7 @@ async function openBuilder(page) {
     });
 
     await page.goto(shellURL);
+    await page.locator("#artifact-mode").selectOption("contact");
 
     await expect(page.locator("#editor-status"))
         .toContainText("Draft valid");
@@ -632,7 +633,7 @@ test("Cancelled reset preserves artifacts and confirmed reset revokes them", asy
     await assertCleared(page);
 
     await expect(page.locator("#artifact-mode"))
-        .toHaveValue("contact");
+        .toHaveValue("html");
 
     await expect(page.locator("#artifact-review-button"))
         .toBeDisabled();

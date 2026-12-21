@@ -3,16 +3,27 @@
 
     const controller = window.FollowArtifactController;
     const disclosure = window.FollowDisclosure;
+    const encoder = window.FollowQrEncoder;
 
     const panel = document.querySelector(".editor-panel");
     const mode = document.getElementById("artifact-mode");
     const website = document.getElementById("artifact-website");
     const websiteRow = document.getElementById("artifact-website-row");
+    const landing = document.getElementById("artifact-landing-url");
+    const landingRow = document.getElementById("artifact-landing-row");
     const reviewButton = document.getElementById("artifact-review-button");
     const reviewPanel = document.getElementById("artifact-review");
     const included = document.getElementById("artifact-included");
     const excluded = document.getElementById("artifact-excluded");
     const capacity = document.getElementById("artifact-capacity");
+    const reviewNote = document.getElementById("artifact-review-note");
+    const reviewMessages = Object.freeze({
+        html: "The HTML landing page includes selected content, images and the chosen card appearance. Its contents are readable and unencrypted.",
+        landing: "The landing-page QR contains only the reviewed published HTTPS address, not your HTML page, photographs or contact details.",
+        contact: "The contact QR includes reviewed contact details, not visual themes. Anyone who scans it can read those details.",
+        website: "The website QR includes only the selected website address, not contact details or visual themes.",
+        vcf: "The VCF file contains reviewed contact details without visual themes. Its contents are readable and unencrypted."
+    });
     const acknowledgment = document.getElementById("artifact-acknowledge");
     const generateButton = document.getElementById("artifact-generate");
     const status = document.getElementById("artifact-status");
@@ -22,7 +33,8 @@
     const downloads = Object.freeze({
         png: document.getElementById("download-png"),
         svg: document.getElementById("download-svg"),
-        vcf: document.getElementById("download-vcf")
+        vcf: document.getElementById("download-vcf"),
+        html: document.getElementById("download-html")
     });
 
     let displayedReview = null;
@@ -83,6 +95,14 @@
         website.disabled = websiteRow.hidden || links.length === 0;
     }
 
+    function landingIsValid() {
+        try {
+            return Boolean(encoder.normalizeLandingUrl(landing.value));
+        } catch {
+            return false;
+        }
+    }
+
     function renderReview(review) {
         clearReview();
 
@@ -117,7 +137,9 @@
         if (review.maximumBytes === null) {
             capacity.textContent =
                 `${review.byteLength} UTF-8 bytes. ` +
-                "VCF is not limited by QR capacity.";
+                (review.mode === "html"
+                    ? "HTML is not limited by QR capacity."
+                    : "VCF is not limited by QR capacity.");
         } else {
             capacity.textContent =
                 `${review.byteLength} of ${review.maximumBytes} ` +
@@ -138,9 +160,12 @@
             return;
         }
 
+        reviewNote.textContent = reviewMessages[mode.value] || "";
         const selection = disclosure.getSelectedContact();
 
         syncWebsites(selection);
+        landingRow.hidden = mode.value !== "landing";
+        landing.disabled = landingRow.hidden;
 
         const state = controller.getState();
 
@@ -148,13 +173,15 @@
             renderReview(state.review);
         }
 
-        reviewButton.disabled =
-            !selection ||
-            (mode.value === "website" && website.value === "");
+        reviewButton.disabled = mode.value === "landing"
+            ? !landingIsValid()
+            : !selection || (mode.value === "website" && website.value === "");
 
         generateButton.textContent = mode.value === "vcf"
             ? "Create contact file"
-            : "Generate QR code";
+            : mode.value === "html"
+                ? "Prepare landing page"
+                : "Generate QR code";
 
         const canAuthorize =
             state.phase === "review-required" &&
@@ -201,6 +228,10 @@
                 "Artifact generation failed. Review the information and retry.";
         } else if (state.busy) {
             status.textContent = "Processing artifact locally.";
+        } else if (mode.value === "landing") {
+            status.textContent = landingIsValid()
+                ? "Review the published-page URL before generating its QR."
+                : "Enter your published HTTPS page URL. Nothing is uploaded or checked online.";
         } else if (!selection) {
             status.textContent =
                 "Select valid contact information before creating an artifact.";
@@ -226,6 +257,11 @@
 
     website.addEventListener("change", () => {
         controller.invalidate();
+        refresh();
+    });
+
+    landing.addEventListener("input", () => {
+        controller.setLandingUrl(landing.value);
         refresh();
     });
 
@@ -294,10 +330,17 @@
 
     panel.addEventListener("follow:artifact-source-change", refresh);
 
+    document.getElementById("card-theme")
+        .addEventListener("change", refresh);
+
+    document.getElementById("card-accent")
+        .addEventListener("input", refresh);
+
     function reset() {
         controller.reset();
-        mode.value = "contact";
+        mode.value = "html";
         website.value = "";
+        landing.value = "";
         linkKey = null;
 
         clearReview();
@@ -313,6 +356,7 @@
         clearOutput();
 
         website.replaceChildren();
+        landing.value = "";
         linkKey = null;
 
         reviewButton.disabled = true;

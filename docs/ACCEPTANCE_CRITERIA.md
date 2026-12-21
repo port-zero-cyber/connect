@@ -172,17 +172,17 @@ Supported JSON profiles round-trip correctly. Unsupported versions, malformed st
 
 Status: PENDING
 
-## AC-012 - Conference and print compatibility
+## AC-012 - Conference and physical-device compatibility
 
-Requirements: CON-FUN-016, CON-FUN-017, CON-NFR-008
+Requirements: CON-FUN-016, CON-NFR-008
 
 Threats: THR-009
 
-Verification method: Browser, print and physical-device testing
+Verification method: Browser and physical-device testing
 
 Acceptance criteria:
 
-Full-screen QR presentation and printable contact cards remain readable. Physical iOS and Android devices successfully scan supported contact and URL QR codes and import supported contact data.
+Full-screen QR presentation remains readable. Physical iOS and Android devices successfully scan supported contact and URL QR codes and import supported contact data.
 
 Status: PENDING
 

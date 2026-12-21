@@ -16,6 +16,7 @@ async function openPreview(page) {
 
     await page.route(/^https?:\/\//i, route => route.abort());
     await page.goto(shellURL);
+    await page.locator("#private-preview-details summary").click();
 
     await expect(page.getByRole("status")).toContainText("Draft valid");
 
@@ -98,9 +99,7 @@ test("Untrusted markup renders as inert text without remote resources", async ({
         preview.locator("img, script, iframe, object, embed, a")
     ).toHaveCount(0);
 
-    await expect(
-        page.getByRole("button", { name: "Generate QR code" })
-    ).toBeDisabled();
+    await expect(page.locator("#artifact-generate")).toBeDisabled();
 
     expect(requests).toEqual([]);
 });

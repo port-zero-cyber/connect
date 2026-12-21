@@ -198,8 +198,79 @@
         clearAccent(scope);
     }
 
+    function prepareProfileRestore(preferences) {
+        const oldBuilder = builderTheme;
+        const oldCard = cardTheme;
+        const oldStatus = status.textContent;
+        const previous = Object.values(scopes).map(scope => ({
+            accent: scope.accent,
+            input: scope.input.value,
+            invalid: scope.input.getAttribute("aria-invalid"),
+            error: scope.error.textContent,
+            styles: scope.targets.map(target => target.getAttribute("style"))
+        }));
+
+        function apply() {
+            if (!applyThemes(preferences.builderTheme, preferences.cardTheme)) {
+                throw new Error("Profile theme restoration rejected.");
+            }
+
+            scopes.builder.input.value = preferences.builderAccent;
+            scopes.card.input.value = preferences.cardAccent;
+
+            updateAccent(scopes.builder);
+            updateAccent(scopes.card);
+
+            if (scopes.builder.accent !== preferences.builderAccent ||
+                scopes.card.accent !== preferences.cardAccent ||
+                scopes.builder.error.textContent || scopes.card.error.textContent) {
+                throw new Error("Profile accent restoration rejected.");
+            }
+        }
+
+        function rollback() {
+            builderTheme = oldBuilder;
+            cardTheme = oldCard;
+            builderControl.value = oldBuilder;
+            cardControl.value = oldCard;
+            document.body.dataset.theme = oldBuilder;
+
+            for (const target of cardTargets) {
+                target.dataset.theme = oldCard;
+            }
+
+            Object.values(scopes).forEach((scope, index) => {
+                const state = previous[index];
+                scope.accent = state.accent;
+                scope.input.value = state.input;
+                scope.error.textContent = state.error;
+
+                if (state.invalid === null) {
+                    scope.input.removeAttribute("aria-invalid");
+                } else {
+                    scope.input.setAttribute("aria-invalid", state.invalid);
+                }
+
+                scope.targets.forEach((target, position) => {
+                    const style = state.styles[position];
+
+                    if (style === null) {
+                        target.removeAttribute("style");
+                    } else {
+                        target.setAttribute("style", style);
+                    }
+                });
+            });
+
+            status.textContent = oldStatus;
+        }
+
+        return Object.freeze({ apply, rollback });
+    }
+
     Object.defineProperty(window, "FollowThemeController", {
         value: Object.freeze({
+            prepareProfileRestore,
             getThemes() {
                 return Object.freeze({
                     builderTheme,

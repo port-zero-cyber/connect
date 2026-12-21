@@ -114,6 +114,29 @@
         );
     }
 
+    function normalizeLandingUrl(raw) {
+        const model = window.FollowContactModel;
+        const canonical = model.normalizeWebsite(raw);
+        const parsed = new URL(canonical);
+        const host = parsed.hostname.toLowerCase();
+
+        if (
+            parsed.protocol !== "https:" ||
+            host === "localhost" ||
+            host.endsWith(".localhost") ||
+            host === "127.0.0.1" ||
+            host === "[::1]"
+        ) {
+            throw new TypeError("Enter a public HTTPS landing-page URL.");
+        }
+
+        return canonical;
+    }
+
+    function encodeLandingPage(raw) {
+        return encodePayload(normalizeLandingUrl(raw), "landing");
+    }
+
     function encodeWebsite(linkIndex) {
         const selection =
             window.FollowDisclosure.getSelectedContact();
@@ -149,7 +172,9 @@
         value: Object.freeze({
             profile,
             encodeContact,
-            encodeWebsite
+            encodeWebsite,
+            normalizeLandingUrl,
+            encodeLandingPage
         })
     });
 })();

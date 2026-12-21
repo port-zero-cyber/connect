@@ -97,12 +97,53 @@
             appendDetail(details, label, contact[field]);
         }
 
-        for (const link of contact.links) {
-            appendDetail(details, link.label, link.url);
+        // Only the public sharing projection contains clickable links.
+        // Private draft links remain informational text, not navigation.
+        const isPublic = container.id === "sharing-preview";
+
+        if (!isPublic) {
+            for (const link of contact.links) {
+                appendDetail(details, link.label, link.url);
+            }
         }
 
         if (details.childElementCount > 0) {
             card.append(details);
+        }
+
+        if (isPublic && contact.links.length > 0) {
+            const navigation = document.createElement("nav");
+
+            navigation.className = "preview-link-cards";
+            navigation.setAttribute("aria-label", "Shared website links");
+
+            for (const link of contact.links) {
+                const anchor = document.createElement("a");
+
+                anchor.href = window.FollowContactModel.normalizeWebsite(link.url);
+                anchor.target = "_blank";
+                anchor.rel = "noopener noreferrer";
+                anchor.className = "preview-link-card";
+                anchor.textContent = link.label;
+
+                navigation.append(anchor);
+            }
+
+            card.append(navigation);
+        }
+
+        if (isPublic && window.FollowAttribution?.isEnabled() !== false) {
+            const footer = document.createElement("p");
+            const anchor = document.createElement("a");
+
+            footer.className = "preview-attribution";
+            anchor.href = "https://port-zero-cyber.github.io/connect/create/";
+            anchor.target = "_blank";
+            anchor.rel = "noopener noreferrer";
+            anchor.referrerPolicy = "no-referrer";
+            anchor.textContent = "4o11o";
+            footer.append("Created using ", anchor, ".");
+            card.append(footer);
         }
 
         container.append(card);

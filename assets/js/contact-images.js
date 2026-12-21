@@ -12,7 +12,8 @@
 
     const slots = [
         { key: "profilePhoto", id: "profile-photo", alt: "Profile photograph" },
-        { key: "organizationLogo", id: "organization-logo", alt: "Organization logo" }
+        { key: "organizationLogo", id: "organization-logo", alt: "Organization logo" },
+        { key: "organizationLogo2", id: "organization-logo-2", alt: "Additional organization logo" }
     ].map(definition => ({
         ...definition,
         input: document.getElementById(definition.id),
@@ -385,8 +386,137 @@
     panel.addEventListener("follow:contact-change", refresh);
     panel.addEventListener("change", refresh);
 
+    const preparedProfiles = new WeakSet();
+
+    function getProfileState() {
+        if (slots.some(slot => slot.controller)) {
+            throw new Error("Wait for current image processing to finish.");
+        }
+
+        const images = {};
+        const selected = [];
+
+        for (const slot of slots) {
+            if (slot.image) {
+                images[slot.key] = slot.image;
+
+                if (slot.share.checked) {
+                    selected.push(slot.key);
+                }
+            }
+        }
+
+        return Object.freeze({
+            images: Object.freeze(images),
+            selected: Object.freeze(selected)
+        });
+    }
+
+    async function prepareProfileImages(profile, signal) {
+        // Revalidate before decoding; never trust caller-supplied descriptors.
+        const candidate = window.FollowProfileCodec.normalizeProfile(profile);
+        const result = {};
+
+        for (const slot of slots) {
+            if (signal.aborted) {
+                throw new Error("Profile preparation cancelled.");
+            }
+
+            const descriptor = candidate.images[slot.key];
+
+            if (!descriptor) {
+                continue;
+            }
+
+            const bytes = Uint8Array.from(
+                window.atob(descriptor.dataURL.split(",")[1]),
+                character => character.charCodeAt(0)
+            );
+
+            const file = new File([bytes], "profile-image.png", {
+                type: "image/png"
+            });
+
+            const processed = await processImage(file, signal);
+
+            if (processed.width !== descriptor.width ||
+                processed.height !== descriptor.height) {
+                throw new Error("Profile image dimension mismatch.");
+            }
+
+            result[slot.key] = processed;
+        }
+
+        if (signal.aborted) {
+            throw new Error("Profile preparation cancelled.");
+        }
+
+        const prepared = window.FollowProfileCodec.normalizeProfile({
+            ...candidate,
+            images: result
+        });
+
+        preparedProfiles.add(prepared);
+
+        return prepared;
+    }
+
+    function prepareProfileRestore(profile) {
+        if (!preparedProfiles.has(profile)) {
+            throw new Error("Prepared profile images required.");
+        }
+
+        if (slots.some(slot => slot.controller)) {
+            throw new Error("Wait for current image processing to finish.");
+        }
+
+        const previous = slots.map(slot => ({
+            image: slot.image,
+            checked: slot.share.checked,
+            disabled: slot.share.disabled,
+            removeDisabled: slot.remove.disabled,
+            status: slot.status.textContent
+        }));
+
+        function apply() {
+            for (const slot of slots) {
+                slot.image = profile.images[slot.key] || null;
+                slot.share.checked = Boolean(slot.image) &&
+                    profile.sharing.images.includes(slot.key);
+                slot.share.disabled = !slot.image;
+                slot.remove.disabled = !slot.image;
+                slot.status.textContent = slot.image
+                    ? "Image processed locally." : "";
+            }
+        }
+
+        function rollback() {
+            slots.forEach((slot, index) => {
+                const state = previous[index];
+                slot.image = state.image;
+                slot.share.checked = state.checked;
+                slot.share.disabled = state.disabled;
+                slot.remove.disabled = state.removeDisabled;
+                slot.status.textContent = state.status;
+            });
+        }
+
+        function finalize() {
+            // A file input cannot be restored programmatically. Clear it only
+            // after every fallible restoration operation has succeeded.
+            for (const slot of slots) {
+                slot.input.value = "";
+            }
+        }
+
+        return Object.freeze({ apply, rollback, finalize });
+    }
+
     Object.defineProperty(window, "FollowContactImages", {
         value: Object.freeze({
+            getProfileState,
+            prepareProfileImages,
+            prepareProfileRestore,
             reset() {
                 for (const slot of slots) {
                     clearSlot(slot);

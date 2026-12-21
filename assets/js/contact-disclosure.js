@@ -85,8 +85,48 @@
 
     panel.addEventListener("follow:contact-change", renderSelection);
 
+    function getProfilePreferences() {
+        const slots = editor.getValidatedLinkSlots();
+
+        return Object.freeze({
+            fields: Object.freeze(fields.filter(control => control.checked)
+                .map(control => control.dataset.shareField)),
+            links: Object.freeze(slots.flatMap((slot, index) =>
+                links.some(control => control.dataset.shareLink === slot && control.checked)
+                    ? [index] : []
+            ))
+        });
+    }
+
+    function prepareProfileRestore(sharing) {
+        const previous = [...fields, ...links].map(control => control.checked);
+
+        function apply() {
+            const slots = editor.getValidatedLinkSlots();
+
+            for (const control of fields) {
+                control.checked = sharing.fields.includes(control.dataset.shareField);
+            }
+
+            for (const control of links) {
+                const index = slots.indexOf(control.dataset.shareLink);
+                control.checked = index >= 0 && sharing.links.includes(index);
+            }
+        }
+
+        function rollback() {
+            [...fields, ...links].forEach((control, index) => {
+                control.checked = previous[index];
+            });
+        }
+
+        return Object.freeze({ apply, rollback });
+    }
+
     Object.defineProperty(window, "FollowDisclosure", {
         value: Object.freeze({
+            getProfilePreferences,
+            prepareProfileRestore,
             reset() {
                 for (const control of [...fields, ...links]) {
                     control.checked = false;

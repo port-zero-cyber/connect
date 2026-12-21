@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="How 4o11o handles browser-local contact information, downloads, public links, and static hosting.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>Privacy and Data Handling | 4o11o</title>
+    <link rel="stylesheet" href="../assets/css/themes.css">
+    <link rel="stylesheet" href="../assets/css/application.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="app-header">
+        <div class="brand">
+            <img class="brand-mark" src="../assets/branding/4o11o-orbit-header.png"
+                 width="650" height="360" alt="4o11o">
+            <p class="brand-tagline">Get my 411.</p>
+        </div>
+        <p>Create. Scan. Share.</p>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section class="app-introduction" aria-labelledby="page-title">
+            <h1 id="page-title">Privacy and data handling</h1>
+            <p>Your identity. Your information. Your control.</p>
+        </section>
+        <section class="editor-panel" aria-labelledby="processing-title">
+            <h2 id="processing-title">Your information stays in your browser</h2>
+            <p>4o11o is a browser-only builder. Contact details, images, customizations, QR generation, and profile processing run locally. It has no contact-data backend, database, accounts, subscriptions, analytics, or advertising. Entered contact information is not sent by the application to a 4o11o server or an external processing API.</p>
+            <h2>Temporary application state</h2>
+            <p>Draft information is kept in browser memory during use, not automatically stored by 4o11o in localStorage, sessionStorage, IndexedDB, or cookies. The reset control clears the application's working information and temporary generated artifacts. Browser autofill, history, memory handling, and operating-system behavior remain outside the application's control.</p>
+            <h2>Sharing and downloaded files</h2>
+            <p>You decide which fields and images appear in public contact-sharing artifacts. Review selected information before export. QR codes, vCard files, and published HTML pages can contain readable, unencrypted contact information; QR codes do not verify a person's identity.</p>
+            <p>A downloaded private JSON profile backup can contain fields or images that were not selected for public sharing. Treat it as private data. Files you download or share are under your control; resetting 4o11o does not delete previously saved or published files.</p>
+            <h2>Hosting and external websites</h2>
+            <p>The public builder may be delivered by GitHub Pages as static files. GitHub or another hosting provider may independently process normal request metadata, such as IP addresses and access logs. 4o11o does not control the hosting provider's logs. A downloaded local copy can run offline without visiting GitHub Pages during use.</p>
+            <p>Links on contact pages, including a link back to 4o11o, are navigated only when you choose to open them. Visiting an external website is subject to that website's own privacy practices. 4o11o does not automatically contact destinations merely because you enter or preview their URLs.</p>
+            <h2>Your choices</h2>
+            <p>Review each sharing selection, decide whether to include the optional “Created using 4o11o.” attribution, and choose where any downloaded page is published. Publishing is separate from creating the page.</p>
+            <p><a href="../create/index.html">Return to the 4o11o builder</a> or <a href="../about/index.html">learn more about the project</a>.</p>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <nav aria-label="Project information">
+            <a href="../create/index.html">Create</a> |
+            <a href="../about/index.html">About</a>
+        </nav>
+        <p>4o11o | Free | Open Source | MIT License</p>
+    </footer>
+</body>
+</html>

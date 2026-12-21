@@ -7,7 +7,7 @@
     function validateQr(qr) {
         if (
             !qr ||
-            !["contact", "website"].includes(qr.mode) ||
+            !["contact", "website", "landing"].includes(qr.mode) ||
             !Number.isInteger(qr.version) ||
             qr.version < 1 ||
             qr.version > 40 ||
@@ -37,7 +37,9 @@
     function filename(mode, extension) {
         const prefix = mode === "contact"
             ? "4o11o-contact-qr"
-            : "4o11o-website-qr";
+            : mode === "landing"
+                ? "4o11o-landing-qr"
+                : "4o11o-website-qr";
 
         return `${prefix}.${extension}`;
     }
@@ -147,11 +149,24 @@
         );
     }
 
+    function createHtml() {
+        const payload =
+            window.FollowHTMLCardSerializer.serializeSelectedContact();
+
+        return artifact(
+            "4o11o-contact.html",
+            new Blob([payload], {
+                type: "text/html;charset=utf-8"
+            })
+        );
+    }
+
     Object.defineProperty(window, "FollowArtifactGenerator", {
         value: Object.freeze({
             createSvg,
             createPng,
-            createVcf
+            createVcf,
+            createHtml
         })
     });
 })();

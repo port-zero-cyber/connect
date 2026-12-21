@@ -113,7 +113,8 @@ test("Complete reset clears contact data and restores default configuration", as
         await expect(field).toHaveValue("");
     }
 
-    await expect(page.locator(".editor-panel input[type=checkbox]:checked")).toHaveCount(0);
+    await expect(page.locator(".editor-panel input[type=checkbox]:checked:not(#attribution-enabled)")).toHaveCount(0);
+    await expect(page.locator("#attribution-enabled")).toBeChecked();
     await expect(page.locator("[data-link-row]:not([hidden])")).toHaveCount(1);
     await expect(page.locator("#profile-photo")).toHaveValue("");
     await expect(page.locator("#organization-logo")).toHaveValue("");

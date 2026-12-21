@@ -47,7 +47,7 @@ Primary mappings do not exclude additional supporting tests.
 | CON-FUN-014 | AC-010 | PENDING |
 | CON-FUN-015 | AC-011 | PENDING |
 | CON-FUN-016 | AC-012 | PENDING |
-| CON-FUN-017 | AC-012 | PENDING |
+| CON-FUN-017 | Deferred beyond v1.0.0 | DEFERRED |
 | CON-FUN-018 | AC-013 | PENDING |
 | CON-FUN-019 | AC-006 | PENDING |
 | CON-FUN-020 | AC-009 | PENDING |

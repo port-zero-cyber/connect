@@ -26,11 +26,12 @@ test("Application shell loads offline with accessible structure", async ({ page 
 
     await expect(
         page.getByRole("heading", {
-            name: "Create your digital contact card"
+            name: "Create your landing page"
         })
     ).toBeVisible();
 
-    await expect(page.locator("details")).toHaveCount(7);
+    await expect(page.locator("details")).toHaveCount(9);
+    await expect(page.locator("#more-tools")).not.toHaveAttribute("open", "");
 
     const section = page.locator("#professional-details");
     const summary = section.locator("summary");
@@ -44,13 +45,17 @@ test("Application shell loads offline with accessible structure", async ({ page 
     await summary.press("Enter");
     await expect(section).not.toHaveAttribute("open", "");
 
-    await expect(
-        page.getByRole("button", { name: "Generate QR code" })
-    ).toBeDisabled();
+    await expect(page.locator("#artifact-generate")).toBeDisabled();
 
-    await expect(
-        page.getByRole("button", { name: "Download contact card" })
-    ).toBeDisabled();
+    await expect(page.locator("#download-html")).toBeDisabled();
+    await expect(page.locator("#download-html")).toBeHidden();
+
+    await page.locator("#artifact-mode").selectOption("html");
+
+    await expect(page.locator("#artifact-review-button")).toBeDisabled();
+    await expect(page.locator("#artifact-generate")).toBeDisabled();
+    await expect(page.locator("#download-html")).toBeDisabled();
+    await expect(page.locator("#download-html")).toBeHidden();
 
     expect(requests).toEqual([]);
 });

@@ -39,6 +39,19 @@ for published application releases.
 - Existing repository name preserved.
 - Existing published contact URL preserved.
 
+### Phase 5 Local Candidate
+
+- Implemented standalone editable HTML landing pages.
+- Added independent sharing controls for photographs and two organization logos.
+- Added user-controlled landing-page URL QR generation.
+- Implemented private JSON profile backup and import.
+- Added optional linked landing-page attribution.
+- Added public About and Privacy information pages.
+- Verified offline HTML generation and rendering across three browsers.
+- Completed physical contact and website QR scanning UAT.
+- Deferred printability beyond v1.0.0.
+- Preserved the original /connect/ contact page.
+
 ### Verification
 
 - 67 product requirements defined.
@@ -50,8 +63,9 @@ for published application releases.
 - Implemented local contact and website QR generation.
 - Implemented PNG, SVG and VCF downloads.
 - Implemented payload-bound artifact authorization.
-- Verified 46 native and 120 browser regression executions.
-- Phase 4 exact-commit CI verification pending.
+- Historical Phase 4 verification: 46 native and 120 browser executions.
+- Phase 5 local candidate: 77 native and 306 browser executions before the latest documentation and banner updates.
+- Exact-commit release-candidate CI verification pending.
 - Release acceptance pending.
 
 No application release or production deployment

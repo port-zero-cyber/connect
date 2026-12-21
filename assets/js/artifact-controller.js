@@ -29,7 +29,8 @@
 
     const imageLabels = Object.freeze({
         profilePhoto: "Profile photograph",
-        organizationLogo: "Organization logo"
+        organizationLogo: "Organization logo",
+        organizationLogo2: "Additional organization logo"
     });
 
     let revision = 0;
@@ -37,6 +38,7 @@
     let snapshot = null;
     let pending = false;
     let ready = new Map();
+    let landingUrl = "";
 
     function invalidate(nextPhase = "invalidated") {
         revision++;
@@ -50,24 +52,86 @@
         phase = nextPhase;
     }
 
+    function captureHtml() {
+        const card =
+            window.FollowHTMLCardSerializer.captureSelectedContact();
+
+        const included = [];
+
+        function include(label, value) {
+            included.push(Object.freeze({ label, value }));
+        }
+
+        for (const [field, label] of Object.entries(labels)) {
+            if (card.contact[field]) {
+                include(label, card.contact[field]);
+            }
+        }
+
+        for (const link of card.contact.links) {
+            include("Website label", link.label);
+            include("Website URL", link.url);
+        }
+
+        for (const [key, image] of Object.entries(card.images)) {
+            include(
+                imageLabels[key],
+                `Selected PNG image (${image.width} x ${image.height})`
+            );
+        }
+
+        include("Contact card theme", card.cardTheme);
+        include("Contact card accent", card.cardAccent || "Preset default");
+        if (card.attributionEnabled) {
+            include("Landing page attribution", "Created using 4o11o. (https://port-zero-cyber.github.io/connect/create/)");
+        }
+
+        const review = Object.freeze({
+            mode: "html",
+            linkIndex: null,
+            payload: card.payload,
+            included: Object.freeze(included),
+            excluded: Object.freeze([
+                "Application presentation theme",
+                ...(!card.attributionEnabled ? ["Landing page attribution (disabled)"] : [])
+            ]),
+            byteLength: textEncoder.encode(card.payload).length,
+            maximumBytes: null,
+            withinCapacity: true
+        });
+
+        return Object.freeze({
+            review,
+            key: JSON.stringify({
+                mode: "html",
+                payload: card.payload
+            })
+        });
+    }
+
     function capture(mode, linkIndex) {
-        if (!["contact", "website", "vcf"].includes(mode)) {
+        if (mode === "html") {
+            return captureHtml();
+        }
+        if (mode !== "landing" && (!["contact", "website", "vcf"].includes(mode))) {
             throw new TypeError("Unsupported artifact mode.");
         }
 
         const selected = disclosure.getSelectedContact();
 
-        if (!selected) {
+        if (mode !== "landing" && !selected) {
             throw new TypeError(
                 "A validated sharing selection is required."
             );
         }
 
-        const contact = model.normalizeContact(selected, true);
+        const contact = mode === "landing"
+            ? null
+            : model.normalizeContact(selected, true);
 
-        const selectedImages = Object.keys(
-            images.getSelectedImages()
-        ).sort();
+        const selectedImages = mode === "landing"
+            ? []
+            : Object.keys(images.getSelectedImages()).sort();
 
         const included = [];
         const excluded = [];
@@ -78,7 +142,12 @@
 
         let payload;
 
-        if (mode === "website") {
+        if (mode === "landing") {
+            linkIndex = null;
+            payload = encoder.normalizeLandingUrl(landingUrl);
+            include("Published landing-page destination", payload);
+            excluded.push("Contact details, biography, photographs, logos and website links are not encoded in this QR.");
+        } else if (mode === "website") {
             if (
                 !Number.isInteger(linkIndex) ||
                 linkIndex < 0 ||
@@ -119,7 +188,7 @@
             }
         }
 
-        if (contact.links.length > 0) {
+        if (contact && contact.links.length > 0) {
             excluded.push("Custom website labels");
         }
 
@@ -161,6 +230,17 @@
                 selectedImages
             })
         });
+    }
+
+    function setLandingUrl(value) {
+        if (typeof value !== "string" || value.length > 2048) {
+            throw new TypeError("Invalid landing-page URL input.");
+        }
+
+        if (landingUrl !== value) {
+            landingUrl = value;
+            invalidate();
+        }
     }
 
     function current() {
@@ -222,14 +302,15 @@
     }
 
     function validateArtifact(artifact, mode, format) {
-        const expectedName = format === "vcf"
-            ? "4o11o-contact.vcf"
+        const expectedName = format === "vcf" || format === "html"
+            ? `4o11o-contact.${format}`
             : `4o11o-${mode}-qr.${format}`;
 
         const expectedType = {
             png: "image/png",
             svg: "image/svg+xml",
-            vcf: "text/vcard;charset=utf-8"
+            vcf: "text/vcard;charset=utf-8",
+            html: "text/html;charset=utf-8"
         }[format];
 
         if (
@@ -264,13 +345,17 @@
         }
 
         try {
-            if (reviewed.mode === "vcf") {
-                const vcf = generator.createVcf();
+            if (reviewed.mode === "vcf" || reviewed.mode === "html") {
+                const format = reviewed.mode;
 
-                validateArtifact(vcf, reviewed.mode, "vcf");
+                const file = format === "vcf"
+                    ? generator.createVcf()
+                    : generator.createHtml();
+
+                validateArtifact(file, reviewed.mode, format);
 
                 const actual = new Uint8Array(
-                    await vcf.blob.arrayBuffer()
+                    await file.blob.arrayBuffer()
                 );
 
                 const expected = textEncoder.encode(
@@ -284,15 +369,17 @@
                     )
                 ) {
                     throw new Error(
-                        "Generated VCF payload mismatch."
+                        `Generated ${format.toUpperCase()} payload mismatch.`
                     );
                 }
 
-                candidates.set("vcf", vcf);
+                candidates.set(format, file);
             } else {
                 const qr = reviewed.mode === "contact"
                     ? encoder.encodeContact()
-                    : encoder.encodeWebsite(reviewed.linkIndex);
+                    : reviewed.mode === "landing"
+                        ? encoder.encodeLandingPage(reviewed.payload)
+                        : encoder.encodeWebsite(reviewed.linkIndex);
 
                 if (
                     qr.mode !== reviewed.mode ||
@@ -378,6 +465,7 @@
 
     Object.defineProperty(window, "FollowArtifactController", {
         value: Object.freeze({
+            setLandingUrl,
             review,
             authorize,
             generate,
@@ -387,6 +475,7 @@
                 invalidate();
             },
             reset() {
+                landingUrl = "";
                 invalidate("unavailable");
             }
         })

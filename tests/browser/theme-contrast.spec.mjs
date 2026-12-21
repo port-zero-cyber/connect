@@ -149,9 +149,22 @@ test("Custom accents remain independent and unsafe values are rejected", async (
     await builder.fill("#005A32");
     await card.fill("#8B0000");
 
-    await expect(page.locator(".wordmark")).toHaveCSS(
-        "color", "rgb(0, 90, 50)"
-    );
+    const builderAccentColor = () => page.evaluate(() => {
+        const header = globalThis.document.querySelector("header.app-header");
+        if (!header) return null;
+
+        const probe = globalThis.document.createElement("span");
+        probe.style.color = "var(--accent-color)";
+        header.append(probe);
+
+        try {
+            return globalThis.getComputedStyle(probe).color;
+        } finally {
+            probe.remove();
+        }
+    });
+
+    await expect.poll(builderAccentColor).toBe("rgb(0, 90, 50)");
 
     for (const selector of ["#contact-preview", "#sharing-preview"]) {
         await expect(page.locator(`${selector} .preview-name`)).toHaveCSS(
@@ -208,9 +221,7 @@ test("Custom accents remain independent and unsafe values are rejected", async (
     await expect(builder).toHaveValue("");
     await expect(card).toHaveValue("");
 
-    await expect(page.locator(".wordmark")).toHaveCSS(
-        "color", "rgb(79, 70, 229)"
-    );
+    await expect.poll(builderAccentColor).toBe("rgb(79, 70, 229)");
 
     await expect(page.locator("#contact-preview .preview-name")).toHaveCSS(
         "color", "rgb(79, 70, 229)"

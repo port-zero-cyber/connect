@@ -98,7 +98,9 @@ test("Individual link selections survive unrelated removal but not slot reuse", 
 
     await page.getByLabel("Share link 2", { exact: true }).check();
 
-    await expect(preview).toContainText("https://example.org/");
+    await expect(preview.getByRole("link", { name: "Public Portfolio", exact: true }))
+        .toHaveAttribute("href", "https://example.org/");
+    await expect(preview).not.toContainText("https://example.org/");
     await expect(preview).not.toContainText("https://example.com/");
 
     expect((await selectedContact(page)).links).toHaveLength(1);
@@ -151,9 +153,7 @@ test("Invalid drafts revoke the selected contact until corrected", async ({ page
 
     await expect(preview).not.toContainText("alex@example.com");
 
-    await expect(
-        page.getByRole("button", { name: "Generate QR code" })
-    ).toBeDisabled();
+    await expect(page.locator("#artifact-generate")).toBeDisabled();
 
     expect(requests).toEqual([]);
 });

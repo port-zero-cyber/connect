@@ -1,121 +1,181 @@
 # 4o11o
 
-**Get my 411.**
+![4o11o orbital logo](assets/branding/4o11o-orbit-full.png)
 
-Create. Scan. Share.
+**Get my 411.** | **Create. Scan. Share.**
 
-Your identity. Your information. Your control.
+**Your identity. Your information. Your control.**
 
-## Overview
+4o11o (pronounced "Follow") is a free, open-source,
+security-first landing-page, digital contact card and
+QR code generator.
 
-4o11o, pronounced Follow, is a free, open-source,
-security-first digital contact card and QR code
-generator designed to help individuals create,
-customize and share their professional identities.
+Create a professional identity page, choose what you
+share, and keep control of your information.
 
-The numerals in 4o11o reference 411 information,
-while the name encourages professional connections.
+No accounts. No subscriptions. No application backend.
 
-## Development Status
+## Release Status
 
-4o11o v1.0.0 is currently under development.
+**v1.0.0 — Unreleased release candidate**
 
-The development builder supports contact editing,
-customization, contact and website QR generation,
-and PNG, SVG and VCF downloads.
+The application has completed substantial local engineering
+verification, including 77 native tests, 306 browser tests,
+physical QR scanning, and isolated offline distribution checks.
 
-Phase 4 local engineering verification has passed.
-The public builder has not been released.
+Final release-candidate regression, exact-commit CI, formal
+acceptance, and public deployment remain pending.
 
-This repository originally contained a static,
-editable personal contact page. That page and its
-existing published URL will remain supported
-throughout development.
+The existing `/connect/` personal contact page is preserved.
+The `/connect/create/` public builder is not yet released.
 
-## Implemented and Planned Features
+## What You Can Create
 
-- Guided digital contact card creation.
-- Personal and professional contact information.
-- Professional and social media links.
-- Optional photographs and organization logos.
-- Individual contact-field sharing controls.
-- Live contact card preview.
-- Direct vCard contact QR codes.
-- Website URL QR codes.
-- Downloadable PNG and SVG QR images.
+- Interactive professional landing pages.
+- Digital contact cards with biography and clickable links.
+- Contact QR codes using standards-based vCard information.
+- Website QR codes pointing to a selected HTTPS address.
 - Downloadable VCF contact files.
-- Standalone editable HTML contact cards.
-- JSON profile import and export.
-- Interchangeable presentation themes.
-- Custom accent colors.
-- Full-screen conference presentation.
-- Printable professional contact cards.
-- Downloadable offline application.
+- Downloadable PNG and SVG QR images.
+- Standalone, editable HTML landing pages.
+- Private JSON profile backups and local imports.
+- Customized themes and accent colors.
+- Conference-friendly full-screen QR presentation.
 
-## Intended Audience
+Optional profile photographs and two organization logos are
+supported, with individual sharing controls.
 
-4o11o is designed for cybersecurity professionals,
-conference attendees, business professionals,
-consultants, recruiters, job seekers, students
-and anyone wishing to share contact information.
+Printable professional contact cards are deferred beyond v1.0.0.
 
-The completed builder will require no programming
-knowledge or GitHub account.
+## Product Screenshots
 
-## Security and Privacy
+### Guided landing-page builder
 
-The approved architecture requires:
+Create and customize a professional contact page using
+the guided, browser-only interface.
 
-- Browser-local contact information processing.
-- No application backend or database.
-- No accounts or subscriptions.
-- No analytics, advertising or tracking.
-- No automatic persistent contact-data storage.
-- No external contact-data processing services.
-- No runtime dependencies from external CDNs.
-- User-controlled information disclosure.
-- Local QR generation and artifact exports.
+![4o11o builder overview with orbital branding and five-step workflow](assets/screenshots/builder-overview.png)
 
-These are design requirements, not claims of
-completed security verification.
+### Live public-sharing preview
 
-Exported contact information is not encrypted
-by default. QR codes do not verify identity.
+Preview the information selected for sharing before
+generating a contact artifact or standalone HTML page.
 
-Static hosting providers may independently
-retain ordinary request metadata.
+The example identity shown below is fictional.
 
-## Technology
+![4o11o contact editor alongside a populated public-sharing preview](assets/screenshots/live-sharing-preview.png)
 
-Planned application technologies:
+## How 4o11o Works
 
-- HTML5.
-- CSS3.
-- JavaScript.
-- Locally bundled QR encoding dependency.
+### 1. Create
 
-Development and verification technologies:
+Enter your professional details, images, biography and links.
+Choose which information may appear in shared artifacts.
 
-- Node.js.
-- npm.
-- ESLint.
-- Playwright.
-- GitHub Actions.
+Preview your landing page before exporting it.
 
-End users will not require development tooling
-or an application server.
+### 2. Download
 
-## Distribution
+Download your standalone HTML page or the contact artifacts
+you choose to generate.
 
-The completed project is intended to support:
+Your exported landing page can be opened locally, edited,
+or published on a static website you control.
 
-- Free access through GitHub Pages.
-- Downloadable offline operation.
-- Editable source code.
-- Independent customization and self-hosting.
+### 3. Share
 
-Distribution does not require registration,
-payment or subscription.
+Choose the appropriate QR code:
+
+- **Contact QR:** Encodes selected vCard contact details
+  directly in the QR code.
+- **Website QR:** Encodes one validated website URL.
+
+To share your customized landing page through a QR code,
+first publish its exported HTML on your own hosting service.
+Then enter that public HTTPS URL in the builder.
+
+4o11o does not host or upload your personal landing page.
+
+## Run Locally
+
+4o11o requires only a modern browser.
+
+With a complete application source folder:
+
+1. Keep `assets/`, `create/`, `about/` and `privacy/` together.
+2. Open `create/index.html` in your browser.
+3. Create your page and download the desired artifacts.
+
+No Node.js installation, web server or internet connection
+is required for normal local use.
+
+An independently verified, 37-file offline ZIP candidate
+has been prepared. It is not yet published.
+
+Once the v1.0.0 release is authorized, the downloadable
+distribution will be available through
+[GitHub Releases](https://github.com/port-zero-cyber/connect/releases).
+
+Do not confuse the currently published `/connect/`
+personal page with the unreleased 4o11o builder.
+
+## Privacy and Security
+
+4o11o processes entered contact information locally in
+the browser.
+
+The application does not provide:
+
+- User accounts or authentication.
+- A backend contact database.
+- Analytics, advertising or tracking.
+- Automatic uploads of entered contact information.
+- Automatic persistent browser contact storage.
+- Third-party CDN runtime dependencies.
+
+You decide what to include in shared artifacts.
+
+**Important:** Exported pages, VCF files and QR payloads
+can contain readable personal information. They are not
+encrypted by default.
+
+Private JSON backups may include additional information
+that was not selected for public sharing. Protect them
+accordingly.
+
+Static hosting providers may independently log ordinary
+website requests when you publish content.
+
+See the [Privacy page](privacy/index.html) and
+[Data Handling documentation](docs/DATA_HANDLING.md).
+
+## Accessibility and Compatibility
+
+The application is designed for modern desktop and mobile
+browsers and supports keyboard navigation, responsive
+layouts and configurable visual themes.
+
+Chromium, Firefox and WebKit offline checks have passed.
+Physical contact and website QR scanning has also been
+verified locally.
+
+Formal WCAG 2.2 AA and release acceptance remain pending.
+
+## Open Source and Self-Hosting
+
+4o11o is an independent, noncommercial open-source project.
+
+You may inspect, modify, redistribute and self-host the
+source code under the included MIT License.
+
+Although the maintained project is noncommercial, the MIT
+License permits commercial reuse of the licensed code.
+
+The application uses HTML, CSS and JavaScript. Node.js,
+npm, ESLint and Playwright are development tools only.
+
+See the [About page](about/index.html) for additional
+information.
 
 ## Project Documentation
 

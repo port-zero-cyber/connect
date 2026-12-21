@@ -75,7 +75,7 @@ CON-FUN-015: JSON profile import and export.
 
 CON-FUN-016: Full-screen conference presentation mode.
 
-CON-FUN-017: Printable professional contact cards.
+CON-FUN-017: Printable professional contact cards (deferred beyond v1.0.0 as an additive enhancement).
 
 CON-FUN-018: Clear and reset contact information.
 
@@ -203,6 +203,7 @@ server or internet connection after download.
 
 The following are deferred enhancements:
 
+- Printable professional contact cards.
 - Printable conference badge templates.
 - Smartphone lock screen exports.
 - Multiple-profile management interface.
